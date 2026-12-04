@@ -1,0 +1,23 @@
+{
+ "status": "FROZEN",
+ "frozen_at": "2026-11-15T07:21:13",
+ "files": {
+  "prereg_decomp_scc_native_20261115/PREREG.md": "3e10eaf69a7ac256d5473fff441e1baefdc1ee19611ed533484277ef2b08435a",
+  "prereg_decomp_scc_native_20261115/finalize.sh": "228e6fe7185543f9dc40e65e4bb4be55d546d73a6af796a7ad9e3d48fe59dbf0",
+  "prereg_decomp_scc_native_20261115/verify_manifest.py": "89727a299742b4716957b92339197d61c0a63118a40b40049319507419599b0a",
+  "prereg_decomp_scc_native_20261115/freeze.py": "689aa59cad5c9b30290ecd8989c95fbfa21fb59a4c2b6e4ad6836c5c523b8a8d",
+  "medmod_three_tasks_20261113/scc_native.py": "483af81399b78031f6f2a5dbc970dde92b0dc4d94689a73ce9d1473298e98b47",
+  "medmod_three_tasks_20261113/score_scc_native.py": "986ff577d3d5addf59198197fe0ae58946a35de4f958ace16cd530aa7a1892c6",
+  "medmod_three_tasks_20261113/scc_points.py": "1f1ed1f9336869ff7022a46cdcb97b4355d463776e64c0b8eb76bc8cb1e223d5",
+  "medmod_three_tasks_20261113/scc_en.py": "c8787c9bf59bb8ac9db33b334a683f0a7a4308ddb0ac80f10039765e36e25b34",
+  "medmod_three_tasks_20261113/scc_pass.py": "2904142324dcf1e93b0a33be79ff9d2dee54351009fae8a6762c6e4da8c83327",
+  "medmod_three_tasks_20261113/llm_judge_v4.py": "de02f9e030cfa084f01d34bba681b3f5c9628064ab7fdf9c09e1d12e34453b58",
+  "medmod_three_tasks_20261113/ledger_test_frame.py": "addb4b83c3da915c2b6968c63992958bbfaf264a88006c6fbebbb0d3ba1d1a3a",
+  "medmod_three_tasks_20261113/_private/ledger_first_sample/test_decomp.parquet": "af9a3dd65a0015ded139c9092e8ca8d7bdab222330b0cd11ae845459661a9448",
+  "medmod_three_tasks_20261113/_private/state_features_pop/test_decomp.parquet": "a8f86d0019528f6c64b82aa092dca719c859f51bc785275341f284677018f3b8"
+ },
+ "folders": {
+  "medmod_three_tasks_20261113/_private/scc_native_n1/decomp_test": "6f168dbed2acf95e758025dbff9d123650dfbf69a62e711d902d83d9b0f8c593"
+ },
+ "outputs": 1237
+}

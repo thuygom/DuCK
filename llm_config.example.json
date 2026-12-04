@@ -1,0 +1,4 @@
+{
+ "base_url": "http://localhost:8000/v1",
+ "token_file": "llm_token.txt"
+}

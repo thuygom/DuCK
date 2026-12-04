@@ -1,0 +1,16 @@
+{
+ "status": "FROZEN",
+ "frozen_at": "2026-11-12T20:10:06",
+ "model_calls": 0,
+ "files": {
+  "prereg_pheno_history_recency_20261112/PREREG.md": "cfa2c398840992ff8ce4a719ce79700f8fbb46195ed5501805073367772bf814",
+  "prereg_pheno_history_recency_20261112/finalize.sh": "c60ed672efa1c16b524b1e1ae717c114b50b5d8ee6f7c8c7e54c5d66c7ae7e02",
+  "prereg_pheno_history_recency_20261112/verify_manifest.py": "ab9e925494a0431d7b3dab29f2e612ee31f7cfd2ef8801392fa0fa600abf0fbd",
+  "en_criteria_20261111/history_recency_test.py": "d635d805646d9dbb1f293bd23b6f8873bdfd3cd4ac0193bb73ffc1fb2bd22a9c",
+  "en_criteria_20261111/history_recency.py": "1389396f2563458c196fafd994012f6419f7159e54110072af2b6e4a55aef0b2",
+  "en_criteria_20261111/_private/registry/E1_TABLE.parquet": "59bf8f55a0b2e7b03eca1c73234ca58d4824107b2da0ee422dbac4a2b48b8b54",
+  "en_criteria_20261111/_private/registry/HISTORY_RECENCY.parquet": "da29e2a57587fbca2b4a2259e3fd17eded72c3c5ee592b61f6ccdd1c3658f3ff",
+  "<workspace>/EVIDAR-argument-20261111/code/configs/evidar_argument_kg_v2.json": "eb6833ec64430696b1a37294752c0f5dab662658aff37408f76696828fab66c9"
+ },
+ "folders": {}
+}

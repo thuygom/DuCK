@@ -1,0 +1,35 @@
+{
+ "status": "FROZEN",
+ "frozen_at": "2026-11-12T10:36:32",
+ "test_targets_opened_for_this_preregistration": false,
+ "model": "qwen3.8-27b-atdev (thinking on, temperature 0, streaming)",
+ "files": {
+  "prereg_pheno_trigger_20261112/PREREG.md": "b277f8c1a3e0c5ec7ab9fc31397ace1c650ed55c2fbf82394f189adf23bd3652",
+  "prereg_pheno_trigger_20261112/finalize.sh": "3946514ac14ad9303260b5c550cd4cb22f926e66bc9fe6ff43a4197dc5f6f05d",
+  "prereg_pheno_trigger_20261112/verify_manifest.py": "ab9e925494a0431d7b3dab29f2e612ee31f7cfd2ef8801392fa0fa600abf0fbd",
+  "<workspace>/EVIDAR-argument-20261111/code/configs/evidar_argument_kg_v2.json": "eb6833ec64430696b1a37294752c0f5dab662658aff37408f76696828fab66c9",
+  "<workspace>/EVIDAR-argument-20261111/code/scripts/evidar_argument_runtime.py": "5646369733a9cfb0d107a5a4300f546ab50fd1a6019edb46eb1bfd6f2509e639",
+  "en_criteria_20261111/_private/registry/E1_TABLE.parquet": "59bf8f55a0b2e7b03eca1c73234ca58d4824107b2da0ee422dbac4a2b48b8b54",
+  "en_criteria_20261111/_private/registry/SCC_REGISTRY.parquet": "4c92f9529b70dd04b0db2d1b12ed4f718295c3fd50e107bd31c14f292623af35",
+  "en_criteria_20261111/_private/registry/rx_all.parquet": "fdce5875ad1ab89e0630ee4916256c96cba297f90b11d5464bcdcb937837503b",
+  "en_criteria_20261111/e1_score.py": "76370781cd423fa5a55a48a2ee73b96b877efa361eb0e5df472da20f96479f97",
+  "en_criteria_20261111/llm_exact_clause_check.py": "0c1786160eefbb8a7d41b11a2e7b26c7f8db25aa7da9fcb136221c80476dcae2",
+  "en_criteria_20261111/scc_smoke_en.py": "5f6b059299350c53c29bca3086b9ba006b99720caa64453f3a29374c8ff70ecb",
+  "en_criteria_20261111/scc_smoke.py": "c47f50ef2b685d1da4700956e0dcda01b4c4bc35105b8287dec1106cccdbbead",
+  "en_criteria_20261111/scc_registry.py": "b7052f4ba17a4f983c4a7f37d4d45eafe01236ea617418ba5b23ca7f840940ab",
+  "en_criteria_20261111/kg_clauses/drug_clause_primekg.py": "322210fd332f3c285daf4104a97bd6aed32a3d89ecb1659c00edd4e1a4e5f771",
+  "<workspace>/TREET/external_kg/primekg/kg_clinical.parquet": "00d39f6b13527a79dcf7f59b16bde7d787a8ab38366fc1ece112ee46272be591"
+ },
+ "folders": {
+  "en_criteria_20261111/exact_clause_check_test/_private/units": "c4c94ae81de1bd89c35dc5d6d450dfb5c0ec69066010d754b870458bdf1bc003",
+  "en_criteria_20261111/scc_registry_run/test/run/_private/observations": "f2f1819a2cba265c5051e9127bc8ce15e9183cb3ca86d1a6d23e4c93773a7985",
+  "en_criteria_20261111/scc_registry_run/test_reports/run/_private/observations": "14915b7aeff8b66d64054b4cf37ead232c7612b209584c24942af3f24d117284"
+ },
+ "counts": {
+  "rows": 770,
+  "units": 19250,
+  "exact_clause_units": 8470,
+  "scc_points": 167,
+  "scc_points_with_reports": 42
+ }
+}

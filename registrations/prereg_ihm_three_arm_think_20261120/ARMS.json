@@ -1,0 +1,11 @@
+{
+ "task": "ihm",
+ "split": "test",
+ "arms": {
+  "S": "S_think_ihm_test",
+  "G": "G_think_ihm_test",
+  "K": "K_think_ihm_test"
+ },
+ "primary": ["S", "N"],
+ "secondary": [["G", "N"], ["K", "N"], ["S", "G"], ["S", "K"], ["G", "K"]]
+}

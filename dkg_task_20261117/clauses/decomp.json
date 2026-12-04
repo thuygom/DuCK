@@ -1,0 +1,1078 @@
+{
+ "task": "decomp",
+ "work_order_sha256": "f9ef4d02a89c1f162b1b8d3f95ab61b0ab9c5f19b5e96adf943e2c563faafa5f",
+ "proposer": "agent-blind-decomp",
+ "task_knowledge": "Outcome: death within the next 24 h after this hour of the ICU stay (not death before discharge). Most scores cited (SAPS II, SOFA, Sepsis-3, ATHOS-3, BICAR-ICU) were built for hospital, ICU or 28-day mortality, so their findings rank severity and are never sufficient alone; NEWS2 is the one source validated on a 24 h outcome (cardiac arrest, ICU admission or death, ward patients). Positive clauses (all supporting) raise concern; the negative clauses argue the day will be survived. Weigh a G+ clause as defeated when its G- holds, and remember that most ICU patients with severe-looking findings survive the next day; the native probability already reflects the bedside vital signs.",
+ "criteria": {
+  "news2_rr_red": {
+   "column": "rr_max_24h",
+   "op": ">=",
+   "value": 25,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: respiratory rate >=25 scores 3",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_spo2_red": {
+   "column": "spo2_min_24h",
+   "op": "<=",
+   "value": 91,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: SpO2 Scale 1 <=91 scores 3",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_sbp_red": {
+   "column": "sbp_min_24h",
+   "op": "<=",
+   "value": 90,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: systolic BP <=90 scores 3",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_hr_red": {
+   "column": "hr_max_24h",
+   "op": ">=",
+   "value": 131,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: heart rate >=131 scores 3",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_temp_red": {
+   "column": "temp_min_24h",
+   "op": "<=",
+   "value": 35.0,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: temperature <=35.0 scores 3",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_rr_zero": {
+   "column": "rr_max_24h",
+   "op": "<=",
+   "value": 20,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: respiratory rate 12-20 scores 0 (upper bound)",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_spo2_zero": {
+   "column": "spo2_min_24h",
+   "op": ">=",
+   "value": 96,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: SpO2 Scale 1 >=96 scores 0",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_sbp_zero": {
+   "column": "sbp_min_24h",
+   "op": ">=",
+   "value": 111,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: systolic BP 111-219 scores 0 (lower bound)",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_hr_zero": {
+   "column": "hr_max_24h",
+   "op": "<=",
+   "value": 90,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: heart rate 51-90 scores 0 (upper bound)",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_temp_hi_zero": {
+   "column": "temp_max_24h",
+   "op": "<=",
+   "value": 38.0,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: temperature 36.1-38.0 scores 0 (upper bound)",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_temp_lo_zero": {
+   "column": "temp_min_24h",
+   "op": ">=",
+   "value": 36.1,
+   "citation": "RCP. National Early Warning Score (NEWS) 2. Royal College of Physicians, London 2017; chart: temperature 36.1-38.0 scores 0 (lower bound)",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "news2_alert": {
+   "column": "gcs_min_24h",
+   "op": ">=",
+   "value": 15,
+   "citation": "RCP NEWS2 2017, consciousness item: Alert scores 0; GCS 15 taken as alert (mapping is ours, GCS scale: Teasdale & Jennett 1974 Lancet 2:81-84)",
+   "outcome_horizon": "NEWS family: NEWS: cardiac arrest, unanticipated ICU admission or death within 24 h (Smith 2013, Resuscitation 84:465-470)"
+  },
+  "bts_spo2_target_low": {
+   "column": "spo2_min_24h",
+   "op": ">=",
+   "value": 88,
+   "citation": "O'Driscoll BR et al. BTS guideline for oxygen use in adults in healthcare and emergency settings. Thorax 2017;72(Suppl 1):ii1-ii90; target 88-92% for patients at risk of hypercapnic respiratory failure",
+   "outcome_horizon": "target saturation range, not an outcome"
+  },
+  "high_dose_vasopressor_brown": {
+   "column": "norepinephrine_max_mcg_kg_min_24h",
+   "op": ">=",
+   "value": 1.0,
+   "citation": "Brown SM et al. Survival after shock requiring high-dose vasopressor therapy. Chest 2013;143(3):664-671; high dose = norepinephrine-equivalent >=1 mcg/kg/min",
+   "outcome_horizon": "hospital survival of shock needing high-dose vasopressors (not 24 h)"
+  },
+  "athos3_vasopressor_dose": {
+   "column": "norepinephrine_max_mcg_kg_min_24h",
+   "op": ">=",
+   "value": 0.2,
+   "citation": "Khanna A et al. Angiotensin II for the treatment of vasodilatory shock (ATHOS-3). N Engl J Med 2017;377:419-430; inclusion: norepinephrine-equivalent >0.2 mcg/kg/min",
+   "outcome_horizon": "28-day mortality in vasodilatory shock (not 24 h)"
+  },
+  "bicar_icu_ph": {
+   "column": "ph_min_24h",
+   "op": "<=",
+   "value": 7.2,
+   "citation": "Jaber S et al. Sodium bicarbonate therapy for patients with severe metabolic acidaemia in the ICU (BICAR-ICU). Lancet 2018;392:31-40; severe acidaemia pH <=7.20",
+   "outcome_horizon": "28-day mortality (not 24 h)"
+  },
+  "gcs_motor_none": {
+   "column": "gcs_motor_min_24h",
+   "op": "<=",
+   "value": 1,
+   "citation": "Teasdale G, Jennett B. Lancet 1974;2:81-84; GCS motor item 1 = no motor response",
+   "outcome_horizon": "scale item; coma outcome literature (long-term)"
+  },
+  "uk_hyperk_severe": {
+   "column": "potassium_max_24h",
+   "op": ">=",
+   "value": 6.5,
+   "citation": "UK Kidney Association. Clinical Practice Guidelines: Treatment of Acute Hyperkalaemia in Adults (2020, updated 2023); severe = K >=6.5 mmol/L",
+   "outcome_horizon": "guideline urgency; risk of life-threatening arrhythmia (short term)"
+  },
+  "ferreira_sofa_high": {
+   "column": "sofa_total_24h",
+   "op": ">=",
+   "value": 12,
+   "citation": "Ferreira FL et al. Serial evaluation of the SOFA score to predict outcome in critically ill patients. JAMA 2001;286:1754-1758; highest SOFA >11 (mortality >80%)",
+   "outcome_horizon": "ICU mortality (not 24 h)"
+  },
+  "ferreira_sofa_low": {
+   "column": "sofa_total_24h",
+   "op": "<=",
+   "value": 1,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; lowest SOFA category 0-1 (lowest mortality)",
+   "outcome_horizon": "ICU mortality (not 24 h)"
+  },
+  "ferreira_sofa_falling": {
+   "column": "sofa_delta_24h",
+   "op": "<",
+   "value": 0,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; a decrease in SOFA over 48 h associated with lower mortality than an increase",
+   "outcome_horizon": "ICU mortality (not 24 h)"
+  },
+  "sessler_rass_sedated": {
+   "column": "rass_last",
+   "op": "<=",
+   "value": -3,
+   "citation": "Sessler CN et al. The Richmond Agitation-Sedation Scale. Am J Respir Crit Care Med 2002;166:1338-1344; -3 = moderate sedation (movement but no eye contact); PADIS 2018 (Devlin, Crit Care Med 46:e825) targets light sedation",
+   "outcome_horizon": "sedation depth scale, not an outcome"
+  },
+  "gcs_mild_range": {
+   "column": "gcs_last",
+   "op": ">=",
+   "value": 13,
+   "citation": "Teasdale G, Jennett B. Lancet 1974;2:81-84 and Teasdale 2014 Lancet Neurol 13:844: GCS 13-15 = mild impairment",
+   "outcome_horizon": "severity category"
+  }
+ },
+ "clauses": [
+  {
+   "id": "decomp.gp.news_three_red",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Three or more NEWS2 red (3-point) parameters among respiratory rate >=25, SpO2 <=91, systolic <=90, heart rate >=131, temperature <=35.0 in the last 24 h (aggregate >=9 if simultaneous; they are 24 h extremes, so not necessarily simultaneous) argue for death within the day.",
+   "horizon": "NEWS: composite of cardiac arrest, unanticipated ICU admission or death within 24 h, validated on acute medical wards (Smith 2013); not ICU-patient death alone",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "NEWS2",
+     "citation": "RCP NEWS2 2017 chart; Smith GB et al. Resuscitation 2013;84:465-470"
+    }
+   ],
+   "when_any": [
+    [
+     [
+      "rr_max_24h",
+      ">=",
+      25,
+      "news2_rr_red"
+     ],
+     [
+      "spo2_min_24h",
+      "<=",
+      91,
+      "news2_spo2_red"
+     ],
+     [
+      "sbp_min_24h",
+      "<=",
+      90,
+      "news2_sbp_red"
+     ]
+    ],
+    [
+     [
+      "rr_max_24h",
+      ">=",
+      25,
+      "news2_rr_red"
+     ],
+     [
+      "spo2_min_24h",
+      "<=",
+      91,
+      "news2_spo2_red"
+     ],
+     [
+      "hr_max_24h",
+      ">=",
+      131,
+      "news2_hr_red"
+     ]
+    ],
+    [
+     [
+      "rr_max_24h",
+      ">=",
+      25,
+      "news2_rr_red"
+     ],
+     [
+      "spo2_min_24h",
+      "<=",
+      91,
+      "news2_spo2_red"
+     ],
+     [
+      "temp_min_24h",
+      "<=",
+      35.0,
+      "news2_temp_red"
+     ]
+    ],
+    [
+     [
+      "rr_max_24h",
+      ">=",
+      25,
+      "news2_rr_red"
+     ],
+     [
+      "sbp_min_24h",
+      "<=",
+      90,
+      "news2_sbp_red"
+     ],
+     [
+      "hr_max_24h",
+      ">=",
+      131,
+      "news2_hr_red"
+     ]
+    ],
+    [
+     [
+      "rr_max_24h",
+      ">=",
+      25,
+      "news2_rr_red"
+     ],
+     [
+      "sbp_min_24h",
+      "<=",
+      90,
+      "news2_sbp_red"
+     ],
+     [
+      "temp_min_24h",
+      "<=",
+      35.0,
+      "news2_temp_red"
+     ]
+    ],
+    [
+     [
+      "rr_max_24h",
+      ">=",
+      25,
+      "news2_rr_red"
+     ],
+     [
+      "hr_max_24h",
+      ">=",
+      131,
+      "news2_hr_red"
+     ],
+     [
+      "temp_min_24h",
+      "<=",
+      35.0,
+      "news2_temp_red"
+     ]
+    ],
+    [
+     [
+      "spo2_min_24h",
+      "<=",
+      91,
+      "news2_spo2_red"
+     ],
+     [
+      "sbp_min_24h",
+      "<=",
+      90,
+      "news2_sbp_red"
+     ],
+     [
+      "hr_max_24h",
+      ">=",
+      131,
+      "news2_hr_red"
+     ]
+    ],
+    [
+     [
+      "spo2_min_24h",
+      "<=",
+      91,
+      "news2_spo2_red"
+     ],
+     [
+      "sbp_min_24h",
+      "<=",
+      90,
+      "news2_sbp_red"
+     ],
+     [
+      "temp_min_24h",
+      "<=",
+      35.0,
+      "news2_temp_red"
+     ]
+    ],
+    [
+     [
+      "spo2_min_24h",
+      "<=",
+      91,
+      "news2_spo2_red"
+     ],
+     [
+      "hr_max_24h",
+      ">=",
+      131,
+      "news2_hr_red"
+     ],
+     [
+      "temp_min_24h",
+      "<=",
+      35.0,
+      "news2_temp_red"
+     ]
+    ],
+    [
+     [
+      "sbp_min_24h",
+      "<=",
+      90,
+      "news2_sbp_red"
+     ],
+     [
+      "hr_max_24h",
+      ">=",
+      131,
+      "news2_hr_red"
+     ],
+     [
+      "temp_min_24h",
+      "<=",
+      35.0,
+      "news2_temp_red"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.refractory_shock_high_dose",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Vasopressor still running with norepinephrine at >=1 mcg/kg/min (high-dose-vasopressor shock) argues for death.",
+   "horizon": "Brown 2013: hospital mortality of shock on high-dose vasopressors (about 1 in 5 survive); not a 24 h horizon, so supporting",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "Brown2013",
+     "citation": "Brown SM et al. Chest 2013;143:664-671, high-dose vasopressor definition and survival table"
+    }
+   ],
+   "when": [
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     1
+    ],
+    [
+     "norepinephrine_max_mcg_kg_min_24h",
+     ">=",
+     1.0,
+     "high_dose_vasopressor_brown"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.shock_persistent_hypotension",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "MAP <65 mmHg in the last 6 h while on norepinephrine >=0.2 mcg/kg/min argues for death within days; short-horizon evidence is only that this is refractory vasodilatory shock.",
+   "horizon": "ATHOS-3 and Sepsis-3: 28-day / hospital mortality in septic or vasodilatory shock; not death within 24 h",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. Sepsis-3, JAMA 2016;315(8):801-810"
+    },
+    {
+     "system": "guideline",
+     "id": "ATHOS-3",
+     "citation": "Khanna A et al. N Engl J Med 2017;377:419-430"
+    }
+   ],
+   "when": [
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     1
+    ],
+    [
+     "norepinephrine_max_mcg_kg_min_24h",
+     ">=",
+     0.2,
+     "athos3_vasopressor_dose"
+    ],
+    [
+     "map_min_last6h",
+     "<",
+     65,
+     "sepsis3_shock_map"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.lactate_hypoperfusion",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Lactate >=4 mmol/L (hypoperfusion) argues for death.",
+   "horizon": "SSC 2021 uses lactate >=4 for hypoperfusion resuscitation; mortality association is for hospital death in sepsis (Mikkelsen 2009, Crit Care Med 37:1670), not 24 h",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "SSC2021",
+     "citation": "Evans L et al. Crit Care Med 2021;49:e1063-e1143"
+    }
+   ],
+   "when": [
+    [
+     "lactate_max_24h",
+     ">=",
+     4,
+     "ssc_lactate_hypoperfusion"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.severe_acidosis_lactic",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Severe acidaemia (pH <=7.20) together with lactate >=4 mmol/L argues for death.",
+   "horizon": "BICAR-ICU enrolled pH <=7.20; outcome 28-day mortality (about 46% in control arm); short-horizon support is clinical (refractory acidosis), not a 24 h trial outcome",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "BICAR-ICU",
+     "citation": "Jaber S et al. Lancet 2018;392:31-40"
+    }
+   ],
+   "when": [
+    [
+     "ph_min_24h",
+     "<=",
+     7.2,
+     "bicar_icu_ph"
+    ],
+    [
+     "lactate_max_24h",
+     ">=",
+     4,
+     "ssc_lactate_hypoperfusion"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.brainstem_signs",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Non-reactive pupil(s) with no motor response and GCS <=8 (brainstem dysfunction) argue for death.",
+   "horizon": "Coma-prognosis literature (Levy 1981 JAMA 246:2493; Teasdale 1974): poor neurological outcome / mortality over days to months; not specifically 24 h",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "GCS",
+     "citation": "Teasdale G, Jennett B. Lancet 1974;2:81-84"
+    },
+    {
+     "system": "guideline",
+     "id": "ComaPrognosis",
+     "citation": "Levy DE et al. JAMA 1981;246:2493-2499"
+    }
+   ],
+   "when": [
+    [
+     "pupil_nonreactive_24h",
+     "==",
+     1
+    ],
+    [
+     "gcs_motor_min_24h",
+     "<=",
+     1,
+     "gcs_motor_none"
+    ],
+    [
+     "gcs_min_24h",
+     "<=",
+     8,
+     "gcs_severe"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.hyperkalaemia_severe",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Potassium >=6.5 mmol/L (severe hyperkalaemia) argues for imminent life-threatening arrhythmia and death if untreated.",
+   "horizon": "UKKA guideline: severe hyperkalaemia is a medical emergency (arrhythmia within hours); not a mortality rate",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "UKKA-hyperK",
+     "citation": "UK Kidney Association Clinical Practice Guideline, Treatment of Acute Hyperkalaemia in Adults, 2020/2023"
+    }
+   ],
+   "when": [
+    [
+     "potassium_max_24h",
+     ">=",
+     6.5,
+     "uk_hyperk_severe"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.sofa_very_high",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "SOFA >=12 (above 11) argues for death.",
+   "horizon": "Ferreira 2001: ICU mortality (>80% for highest SOFA >11); not 24 h, so supporting only",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA",
+     "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; Vincent JL et al. Intensive Care Med 1996;22:707-710 (SOFA table)"
+    }
+   ],
+   "when": [
+    [
+     "sofa_total_24h",
+     ">=",
+     12,
+     "ferreira_sofa_high"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.hypoxaemia_on_ventilator",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "SpO2 <=91 on invasive ventilation (hypoxaemia despite full ventilatory support) argues for death.",
+   "horizon": "NEWS2 SpO2 item: 24 h composite outcome in ward patients; in ventilated ICU patients only the direction is supported",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "NEWS2",
+     "citation": "RCP NEWS2 2017 chart; Smith GB et al. Resuscitation 2013;84:465-470"
+    }
+   ],
+   "when": [
+    [
+     "invasive_ventilation_at_cutoff",
+     "==",
+     1
+    ],
+    [
+     "spo2_min_24h",
+     "<=",
+     91,
+     "news2_spo2_red"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.coma_gcs_severe",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Lowest GCS <=8 argues for death.",
+   "horizon": "SAPS II (Le Gall 1993, JAMA 270:2957, GCS item, hospital mortality) and GCS severity bands; not 24 h",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR et al. JAMA 1993;270:2957-2963, Glasgow Coma Score item"
+    },
+    {
+     "system": "guideline",
+     "id": "GCS",
+     "citation": "Teasdale G, Jennett B. Lancet 1974;2:81-84"
+    }
+   ],
+   "when": [
+    [
+     "gcs_min_24h",
+     "<=",
+     8,
+     "gcs_severe"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.news_all_zero",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "premise": "Every NEWS2 parameter stayed in its 0-point band for the whole last 24 h (RR <=20, SpO2 >=96, SBP >=111, HR <=90, temperature 36.1-38.0, GCS 15), with no vasopressor and no invasive ventilation, argues against death within the day.",
+   "horizon": "NEWS: lowest-risk band for cardiac arrest, ICU admission or death within 24 h (Smith 2013)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "NEWS2",
+     "citation": "RCP NEWS2 2017 chart; Smith GB et al. Resuscitation 2013;84:465-470"
+    }
+   ],
+   "when": [
+    [
+     "rr_max_24h",
+     "<=",
+     20,
+     "news2_rr_zero"
+    ],
+    [
+     "spo2_min_24h",
+     ">=",
+     96,
+     "news2_spo2_zero"
+    ],
+    [
+     "sbp_min_24h",
+     ">=",
+     111,
+     "news2_sbp_zero"
+    ],
+    [
+     "hr_max_24h",
+     "<=",
+     90,
+     "news2_hr_zero"
+    ],
+    [
+     "temp_max_24h",
+     "<=",
+     38.0,
+     "news2_temp_hi_zero"
+    ],
+    [
+     "temp_min_24h",
+     ">=",
+     36.1,
+     "news2_temp_lo_zero"
+    ],
+    [
+     "gcs_min_24h",
+     ">=",
+     15,
+     "news2_alert"
+    ],
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     0
+    ],
+    [
+     "invasive_ventilation_at_cutoff",
+     "==",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.sofa_lowest",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "premise": "SOFA <=1 (no meaningful organ dysfunction) argues against death.",
+   "horizon": "Ferreira 2001: lowest ICU mortality category; not 24 h but the direction is firm for a one-day horizon",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA",
+     "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; Vincent JL et al. Intensive Care Med 1996;22:707-710 (SOFA table)"
+    }
+   ],
+   "when": [
+    [
+     "sofa_total_24h",
+     "<=",
+     1,
+     "ferreira_sofa_low"
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gp.no_shock",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "premise": "Lactate <=2 mmol/L, MAP >=65 mmHg and no vasopressor (no shock by Sepsis-3 criteria) argues against death within the day.",
+   "horizon": "Sepsis-3: shock identifies the group with hospital mortality above 40%; absence of shock is the complement; not 24 h",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. Sepsis-3, JAMA 2016;315(8):801-810"
+    }
+   ],
+   "when": [
+    [
+     "lactate_max_24h",
+     "<=",
+     2,
+     "sepsis3_shock_lactate"
+    ],
+    [
+     "map_min_last6h",
+     ">=",
+     65,
+     "sepsis3_shock_map"
+    ],
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "decomp.gm.shock_controlled_high_dose",
+   "role": "G-",
+   "attacks": "decomp.gp.refractory_shock_high_dose",
+   "when": [
+    [
+     "lactate_max_24h",
+     "<=",
+     2,
+     "sepsis3_shock_lactate"
+    ],
+    [
+     "map_min_last6h",
+     ">=",
+     65,
+     "sepsis3_shock_map"
+    ]
+   ],
+   "premise": "Pressor-supported but controlled: lactate <=2 and MAP >=65 in the last 6 h; high pressor dose then does not establish death within the day.",
+   "horizon": "Sepsis-3 defines shock by persisting hypotension on pressors plus lactate >2; without these the shock definition is not met",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. Sepsis-3, JAMA 2016;315(8):801-810"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.shock_controlled_persistent",
+   "role": "G-",
+   "attacks": "decomp.gp.shock_persistent_hypotension",
+   "when": [
+    [
+     "lactate_max_24h",
+     "<=",
+     2,
+     "sepsis3_shock_lactate"
+    ]
+   ],
+   "premise": "Lactate <=2 mmol/L despite low MAP: perfusion is not failing by Sepsis-3 criteria, so the hypotension does not establish death within the day.",
+   "horizon": "Sepsis-3 shock requires lactate >2; not a 24 h outcome source",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. Sepsis-3, JAMA 2016;315(8):801-810"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.lactate_no_haemodynamic_failure",
+   "role": "G-",
+   "attacks": "decomp.gp.lactate_hypoperfusion",
+   "when": [
+    [
+     "map_min_last6h",
+     ">=",
+     65,
+     "sepsis3_shock_map"
+    ],
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     0
+    ],
+    [
+     "sofa_cv_24h",
+     "==",
+     0
+    ]
+   ],
+   "premise": "Raised lactate with normal MAP, no vasopressor and cardiovascular SOFA 0: lactate may be of non-hypoperfusion origin (type B); it does not establish death within the day.",
+   "horizon": "Kraut JA, Madias NE. N Engl J Med 2014;371:2309-2319 (lactic acidosis, type B causes); not a 24 h outcome study",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "LacticAcidosis",
+     "citation": "Kraut JA, Madias NE. Lactic acidosis. N Engl J Med 2014;371:2309-2319"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.acidosis_nonlactic",
+   "role": "G-",
+   "attacks": "decomp.gp.severe_acidosis_lactic",
+   "when": [
+    [
+     "lactate_max_24h",
+     "<",
+     4,
+     "ssc_lactate_hypoperfusion"
+    ]
+   ],
+   "premise": "Severe acidaemia but lactate <4 mmol/L (respiratory, renal or ketotic origin, rapidly treatable): does not establish death within the day.",
+   "horizon": "BICAR-ICU benefit/risk differed by cause (AKI stratum); Kraut & Madias 2014; not 24 h",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "BICAR-ICU",
+     "citation": "Jaber S et al. Lancet 2018;392:31-40"
+    },
+    {
+     "system": "guideline",
+     "id": "LacticAcidosis",
+     "citation": "Kraut JA, Madias NE. N Engl J Med 2014;371:2309-2319"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.brainstem_sedation",
+   "role": "G-",
+   "attacks": "decomp.gp.brainstem_signs",
+   "when": [
+    [
+     "rass_last",
+     "<=",
+     -3,
+     "sessler_rass_sedated"
+    ]
+   ],
+   "premise": "Moderate or deeper sedation (RASS <=-3): the absent motor response and pupil finding are confounded by drugs and do not establish brainstem failure.",
+   "horizon": "Neuroprognostication guidance warns that sedation confounds the exam (Nolan JP et al. Intensive Care Med 2021;47:369-421); PADIS 2018",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "ERC-ESICM2021",
+     "citation": "Nolan JP et al. Intensive Care Med 2021;47:369-421"
+    },
+    {
+     "system": "guideline",
+     "id": "PADIS",
+     "citation": "Devlin JW et al. Crit Care Med 2018;46:e825-e873"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.hyperkalaemia_treated_rrt",
+   "role": "G-",
+   "attacks": "decomp.gp.hyperkalaemia_severe",
+   "when": [
+    [
+     "renal_replacement_24h",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Renal replacement therapy in the last 24 h: potassium is being removed, so the high value does not establish death within the day.",
+   "horizon": "UKKA guideline: dialysis is definitive treatment of severe hyperkalaemia",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "UKKA-hyperK",
+     "citation": "UK Kidney Association hyperkalaemia guideline 2020/2023"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.sofa_falling",
+   "role": "G-",
+   "attacks": "decomp.gp.sofa_very_high",
+   "when": [
+    [
+     "sofa_delta_24h",
+     "<",
+     0,
+     "ferreira_sofa_falling"
+    ]
+   ],
+   "premise": "SOFA fell versus the previous 24 h: improving course, high absolute score does not establish death within the day.",
+   "horizon": "Ferreira 2001: decreasing SOFA associated with lower ICU mortality than increasing; not 24 h",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA",
+     "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; Vincent JL et al. Intensive Care Med 1996;22:707-710 (SOFA table)"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.hypoxaemia_copd_target",
+   "role": "G-",
+   "attacks": "decomp.gp.hypoxaemia_on_ventilator",
+   "when": [
+    [
+     "hx_chronic_lung_disease",
+     "==",
+     1
+    ],
+    [
+     "spo2_min_24h",
+     ">=",
+     88,
+     "bts_spo2_target_low"
+    ]
+   ],
+   "premise": "Chronic lung disease with SpO2 >=88: within the accepted 88-92% target for hypercapnia-prone patients, not a death-within-day signal.",
+   "horizon": "BTS 2017 oxygen guideline target range; NEWS2 Scale 2 for the same reason",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "BTS-O2",
+     "citation": "O'Driscoll BR et al. Thorax 2017;72(Suppl 1):ii1-ii90"
+    },
+    {
+     "system": "risk_table",
+     "id": "NEWS2",
+     "citation": "RCP NEWS2 2017 chart; Smith GB et al. Resuscitation 2013;84:465-470"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.gcs_sedated",
+   "role": "G-",
+   "attacks": "decomp.gp.coma_gcs_severe",
+   "when": [
+    [
+     "rass_last",
+     "<=",
+     -3,
+     "sessler_rass_sedated"
+    ]
+   ],
+   "premise": "RASS <=-3: the low GCS is under sedation and does not establish death within the day.",
+   "horizon": "SAPS II excludes sedated GCS from scoring in its method (use pre-sedation value); PADIS 2018",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR et al. JAMA 1993;270:2957-2963"
+    },
+    {
+     "system": "guideline",
+     "id": "PADIS",
+     "citation": "Devlin JW et al. Crit Care Med 2018;46:e825-e873"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.gcs_recovered",
+   "role": "G-",
+   "attacks": "decomp.gp.coma_gcs_severe",
+   "when": [
+    [
+     "gcs_last",
+     ">=",
+     13,
+     "gcs_mild_range"
+    ]
+   ],
+   "premise": "Latest GCS is back in the 13-15 range: the low value was transient and does not establish death within the day.",
+   "horizon": "GCS severity bands (Teasdale 1974/2014); transient depression is not a death-within-day source",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "GCS",
+     "citation": "Teasdale G, Jennett B. Lancet 1974;2:81-84"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.sofa_rising_vs_normal_news",
+   "role": "G-",
+   "attacks": "decomp.gp.news_all_zero",
+   "when": [
+    [
+     "sofa_delta_24h",
+     ">=",
+     2,
+     "sepsis3_organ_dysfunction"
+    ]
+   ],
+   "premise": "SOFA rose by >=2 in 24 h: acute organ dysfunction that bedside vitals have not yet shown, so normal vitals do not argue against death.",
+   "horizon": "Sepsis-3 organ dysfunction = SOFA change >=2 (hospital mortality horizon)",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. Sepsis-3, JAMA 2016;315(8):801-810"
+    }
+   ]
+  },
+  {
+   "id": "decomp.gm.acidosis_despite_no_shock",
+   "role": "G-",
+   "attacks": "decomp.gp.no_shock",
+   "when": [
+    [
+     "ph_min_24h",
+     "<=",
+     7.2,
+     "bicar_icu_ph"
+    ]
+   ],
+   "premise": "Severe acidaemia (pH <=7.20) is present: the absence of shock by lactate and pressure criteria is not reassuring.",
+   "horizon": "BICAR-ICU severe acidaemia criterion; 28-day mortality horizon",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "BICAR-ICU",
+     "citation": "Jaber S et al. Lancet 2018;392:31-40"
+    }
+   ]
+  }
+ ]
+}

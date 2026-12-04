@@ -1,0 +1,28 @@
+{
+ "task": "pheno",
+ "split": "test",
+ "model": "flashnext",
+ "arms": {
+  "S": "r_route_long_nohist@8bc63e67@flashnext",
+  "S27": "r_route_long_nohist@8bc63e67"
+ },
+ "primary": [
+  "S",
+  "N"
+ ],
+ "secondary": [
+  [
+   "S",
+   "S27"
+  ],
+  [
+   "S27",
+   "N"
+  ]
+ ],
+ "outputs_under": "lab",
+ "lab_dirs": [
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67@flashnext/test",
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test"
+ ]
+}

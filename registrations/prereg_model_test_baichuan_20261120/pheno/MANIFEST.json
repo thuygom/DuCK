@@ -1,0 +1,29 @@
+{
+ "status": "FROZEN",
+ "design_frozen_at": "2026-11-20T18:48:29",
+ "files": {
+  "prereg_model_test_baichuan_20261120/pheno/PREREG.md": "053009a3fb96f1048f85facd70579973ad32f63f3f25fbcd6252c981562b083b",
+  "prereg_model_test_baichuan_20261120/pheno/ARMS.json": "db9544dc7b9bac8e4b78ecf09f9396f791c7c71d1b499f43150a7cfe1eb37ee6",
+  "prereg_model_test_baichuan_20261120/pheno/FILES.json": "d74ea107059192006d84f6682ef52ff1b6ea196c5e83d833395b3531d42def5b",
+  "prereg_model_test_baichuan_20261120/pheno/finalize.sh": "25b710d1eb1474bf5d44c2c63eb950eb3197f642aa93e96a53da9dd8178f19cd",
+  "prompt_lab_20261115/lab.py": "22a3da2666a46e6ec22d83e6828300fd953b72999ad2ca2e27a6e6ac6dfc69e4",
+  "prompt_lab_20261115/tasks/pheno.py": "76a50b196f971f70c620ac095461486143ae3a80a70aba9b564cf62de4198bc4",
+  "prompt_lab_20261115/variants/pheno/r_route_long_nohist.py": "8bc63e67abc90682c83125c358d0733f14bbdda0af5369b13b6cd6cfeb72a7a3",
+  "three_arm_20261115/prereg_tool.py": "0f8e5d97251c6de818fd04db67867b1cf92d244a8bf90beac30bf4682414e263",
+  "prompt_lab_20261115/_private/pheno/test/points.parquet": "e0cbef54596ee951fd60769ecc95851ae3afa3b53ec447bf75a528ccba93f6ae",
+  "dkg_task_20261117/model_switch.py": "46a9f267035ef82af92573db74c04c6cea8c8be6c9a6e979ade768adcdd5d5e7",
+  "model_test_20261120/baichuan_exec.py": "59cf5b2aac9a6abcadb600098a66cdfc3a8a0f0d5953b17398c3f23f8eed2eab",
+  "prereg_model_test_baichuan_20261120/run_arms.sh": "e3f8346e400b9f883c8e035df569d74aee351e36260350ff0d13b6fb5974c84b",
+  "dkg_task_20261117/lab_model.py": "507d455b14fbc540f60419516009f7117577b07b0fe1bb78038a8e0949eba54a",
+  "model_test_20261120/score_pheno_model_test.py": "7812b0f6b42c5a6a6c6f93e5dc390952b9708e7d7ed01c91da5ee60a2d74437f"
+ },
+ "outputs_frozen_at": "2026-11-20T18:49:38",
+ "folders": {
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67@baichuan/test": "517365fa6a6b76c05bbb9510a5c4a6ebd780e18868dbf8b30059e66eabd7fb44",
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test": "cd5a5e1cdd293beb5339f6f54f8786f0a125d6145c15bf2a2f0db449f83cb1d4"
+ },
+ "outputs": {
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67@baichuan/test": 167,
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test": 167
+ }
+}

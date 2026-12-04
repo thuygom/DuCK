@@ -1,0 +1,523 @@
+{
+ "task": "los",
+ "work_order_sha256": "f9ef4d02a89c1f162b1b8d3f95ab61b0ab9c5f19b5e96adf943e2c563faafa5f",
+ "proposer": "agent-blind-los",
+ "task_knowledge": "The outcome is the remaining ICU stay after the prediction time in ten buckets (<1 d to >14 d); you move the native bucket shorter or longer, and within one bucket counts as correct. Clauses argue longer only from published disease courses (ARDS ventilator days, prolonged weaning, persistent critical illness) and shorter from short-course diseases (ketoacidosis) or from death, which also ends the stay. Being on or off organ support or having stable vital signs is not a reason by itself, in either direction. Treat every clause as supporting and weigh it against its defeaters; a clause that argues shorter through death is based on mortality sources and says nothing about time to death.",
+ "criteria": {
+  "berlin_peep_min": {
+   "column": "peep_max_24h",
+   "op": ">=",
+   "value": 5,
+   "citation": "Ranieri VM et al. Berlin Definition of ARDS. JAMA 2012;307:2526-2533; PEEP >= 5 cmH2O for the oxygenation bands",
+   "outcome_horizon": "ventilator days and mortality by ARDS severity"
+  },
+  "sofa_gt11": {
+   "column": "sofa_total_24h",
+   "op": ">",
+   "value": 11,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; SOFA > 11, mortality > 80%",
+   "outcome_horizon": "ICU mortality"
+  },
+  "perci_day10": {
+   "column": "icu_hours",
+   "op": ">=",
+   "value": 240,
+   "citation": "Iwashyna TJ et al. Lancet Respir Med 2016;4:566-573; persistent critical illness onset about ICU day 10 (10 d = 240 h)",
+   "outcome_horizon": "ICU length of stay / bed-days"
+  },
+  "rass_deep_sedation": {
+   "column": "rass_min_24h",
+   "op": "<=",
+   "value": -4,
+   "citation": "Sessler CN et al. Am J Respir Crit Care Med 2002;166:1338-1344; RASS -4 deep sedation",
+   "outcome_horizon": "sedation depth definition"
+  },
+  "dka_glucose": {
+   "column": "glucose_max_24h",
+   "op": ">",
+   "value": 250,
+   "citation": "Kitabchi AE et al. Diabetes Care 2009;32:1335-1343; Table 1 DKA glucose > 250 mg/dL",
+   "outcome_horizon": "diagnostic criterion"
+  },
+  "dka_ph": {
+   "column": "ph_min_24h",
+   "op": "<=",
+   "value": 7.3,
+   "citation": "Kitabchi 2009 Table 1, arterial pH 7.25-7.30 (mild DKA) and lower",
+   "outcome_horizon": "diagnostic criterion"
+  },
+  "dka_hco3": {
+   "column": "bicarbonate_min_24h",
+   "op": "<=",
+   "value": 18,
+   "citation": "Kitabchi 2009 Table 1, bicarbonate 15-18 mEq/L (mild DKA) and lower",
+   "outcome_horizon": "diagnostic criterion"
+  }
+ },
+ "clauses": [
+  {
+   "id": "los.gp.ards_vent_course",
+   "role": "G+",
+   "direction": "longer",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_resp_24h",
+     ">=",
+     3
+    ],
+    [
+     "invasive_ventilation_at_cutoff",
+     "==",
+     1
+    ],
+    [
+     "peep_max_24h",
+     ">=",
+     5,
+     "berlin_peep_min"
+    ]
+   ],
+   "premise": "Moderate-to-severe oxygenation failure (SOFA respiratory 3-4, i.e. PaO2/FiO2 below 200 on respiratory support) on invasive ventilation with PEEP of 5 or more is the Berlin moderate/severe ARDS pattern, whose ventilation in survivors lasts a median 7 (moderate) to 9 (severe) days, so the remaining stay is likely long.",
+   "horizon": "Berlin ARDS: duration of mechanical ventilation in survivors (median 5 d mild, 7 d moderate, 9 d severe) and mortality; SOFA item is the bedside proxy for the PaO2/FiO2 band (not identical to the Berlin cutoff)",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Berlin ARDS definition",
+     "citation": "ARDS Definition Task Force (Ranieri VM et al.). Acute respiratory distress syndrome: the Berlin Definition. JAMA 2012;307(23):2526-2533; severity by PaO2/FiO2 with PEEP >= 5 cmH2O, duration of ventilation in survivors by severity"
+    },
+    {
+     "system": "risk_table",
+     "id": "SOFA respiratory item",
+     "citation": "Vincent JL et al. The SOFA score. Intensive Care Med 1996;22:707-710; Table 1 respiratory: 3 = PaO2/FiO2 < 200 with respiratory support, 4 = < 100 with respiratory support"
+    }
+   ],
+   "readiness_check": "Ventilation here is part of a defined disease (ARDS by oxygenation and PEEP) whose published course is 7-9 ventilator days; the premise is the disease severity band, not 'still ventilated therefore not ready'."
+  },
+  {
+   "id": "los.gp.ards_severe_course",
+   "role": "G+",
+   "direction": "longer",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_resp_24h",
+     "==",
+     4
+    ],
+    [
+     "invasive_ventilation_at_cutoff",
+     "==",
+     1
+    ],
+    [
+     "peep_max_24h",
+     ">=",
+     5,
+     "berlin_peep_min"
+    ]
+   ],
+   "premise": "Severe oxygenation failure (SOFA respiratory 4, PaO2/FiO2 below 100 on support) with PEEP of 5 or more matches Berlin severe ARDS, ventilation in survivors a median 9 days (IQR 5-17); a remaining stay beyond a week is likely.",
+   "horizon": "Berlin severe ARDS: ventilator days in survivors median 9 (IQR 5-17); mortality 45%",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Berlin ARDS definition",
+     "citation": "ARDS Definition Task Force (Ranieri VM et al.). Acute respiratory distress syndrome: the Berlin Definition. JAMA 2012;307(23):2526-2533; severity by PaO2/FiO2 with PEEP >= 5 cmH2O, duration of ventilation in survivors by severity"
+    },
+    {
+     "system": "risk_table",
+     "id": "SOFA respiratory item",
+     "citation": "Vincent JL et al. The SOFA score. Intensive Care Med 1996;22:707-710; Table 1 respiratory: 3 = PaO2/FiO2 < 200 with respiratory support, 4 = < 100 with respiratory support"
+    }
+   ],
+   "readiness_check": "Berlin severe ARDS is a disease category with a stated ventilator course; the premise is the oxygenation band under PEEP, not the support status as a reason for discharge delay."
+  },
+  {
+   "id": "los.gp.trach_prolonged_weaning",
+   "role": "G+",
+   "direction": "longer",
+   "strength": "supporting",
+   "when": [
+    [
+     "tracheostomy",
+     "==",
+     1
+    ],
+    [
+     "sofa_resp_24h",
+     ">=",
+     2
+    ]
+   ],
+   "premise": "A tracheostomy with ongoing respiratory failure (SOFA respiratory 2 or more) marks the prolonged-weaning pathway (weaning lasting 7 days or more after the first separation attempt; WIND group 3 had the longest ICU stay), so the remaining stay tends to be long.",
+   "horizon": "WIND: ICU stay by weaning group (group 3 = prolonged, 7 days or more from first separation attempt); Boles 2007: prolonged weaning definition. Outcome is weaning duration and ICU stay, not mortality",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "WIND weaning classification",
+     "citation": "Beduneau G et al. Epidemiology of weaning outcome according to a new definition: the WIND study. Am J Respir Crit Care Med 2017;195:772-783; group 3 = weaning lasting >= 7 days after the first separation attempt (including >= 24 h of spontaneous ventilation through a tracheostomy), longest ventilation and ICU stay"
+    },
+    {
+     "system": "guideline",
+     "id": "Weaning task force",
+     "citation": "Boles JM et al. Weaning from mechanical ventilation. Eur Respir J 2007;29:1033-1056; prolonged weaning = failure of at least 3 SBTs or > 7 days of weaning after the first SBT; underlying chronic lung disease among causes"
+    }
+   ],
+   "readiness_check": "A tracheostomy is a weaning-category marker with a published course (7 days or more), not a statement that the patient is on support and therefore not ready."
+  },
+  {
+   "id": "los.gp.persistent_critical_illness",
+   "role": "G+",
+   "direction": "longer",
+   "strength": "supporting",
+   "when": [
+    [
+     "icu_hours",
+     ">=",
+     240,
+     "perci_day10"
+    ]
+   ],
+   "premise": "A patient already 10 or more days in the ICU is in the persistent critical illness phase, which accounts for a disproportionate share of ICU bed-days; the remaining stay is probably long (time already spent predicts time still to come).",
+   "horizon": "Persistent critical illness: ICU length-of-stay distribution (onset about day 10); not mortality. Exact day-10 threshold taken from secondary summaries of the paper",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Persistent critical illness",
+     "citation": "Iwashyna TJ et al. Timing of onset and burden of persistent critical illness in Australia and New Zealand. Lancet Respir Med 2016;4:566-573; persistent critical illness sets in around ICU day 10 and a small share of patients uses about a third of ICU bed-days"
+    }
+   ]
+  },
+  {
+   "id": "los.gp.copd_ventilated_weaning",
+   "role": "G+",
+   "direction": "longer",
+   "strength": "supporting",
+   "when": [
+    [
+     "hx_chronic_lung_disease",
+     "==",
+     1
+    ],
+    [
+     "invasive_ventilation_at_cutoff",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Chronic lung disease coded in an earlier admission in a patient on invasive ventilation is a recognised cause of difficult and prolonged weaning, so the ventilation course and remaining stay tend to be long.",
+   "horizon": "Weaning task force: difficult/prolonged weaning categories (more than 7 days after first SBT) and their underlying causes; no numeric duration for COPD itself was verified",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Weaning task force",
+     "citation": "Boles JM et al. Weaning from mechanical ventilation. Eur Respir J 2007;29:1033-1056; prolonged weaning = failure of at least 3 SBTs or > 7 days of weaning after the first SBT; underlying chronic lung disease among causes"
+    }
+   ],
+   "readiness_check": "The premise is the weaning category of a patient with chronic lung disease (a disease-course risk factor for prolonged weaning), not the support status as the reason the stay continues."
+  },
+  {
+   "id": "los.gp.dka_short_course",
+   "role": "G+",
+   "direction": "shorter",
+   "strength": "supporting",
+   "when": [
+    [
+     "glucose_max_24h",
+     ">",
+     250,
+     "dka_glucose"
+    ],
+    [
+     "ph_min_24h",
+     "<=",
+     7.3,
+     "dka_ph"
+    ],
+    [
+     "bicarbonate_min_24h",
+     "<=",
+     18,
+     "dka_hco3"
+    ]
+   ],
+   "premise": "Hyperglycaemia with acidaemia and low bicarbonate meets the ADA criteria of diabetic ketoacidosis, which resolves in about 10-13 hours with insulin and fluids, so the remaining ICU stay is usually short (under 1-2 days).",
+   "horizon": "DKA: time to metabolic resolution (about 10-11 h mean in a randomised trial); ICU stay in DKA is short but ketoacidosis itself is not proven by these labs (no ketone column)",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "ADA hyperglycemic crises consensus",
+     "citation": "Kitabchi AE et al. Hyperglycemic crises in adult patients with diabetes. Diabetes Care 2009;32(7):1335-1343; Table 1 DKA (glucose > 250 mg/dL, arterial pH <= 7.30 for mild, bicarbonate <= 18 mEq/L for mild)"
+    },
+    {
+     "system": "guideline",
+     "id": "DKA resolution time",
+     "citation": "Umpierrez GE et al. Efficacy of subcutaneous insulin lispro versus continuous intravenous regular insulin for the treatment of patients with diabetic ketoacidosis. Am J Med 2004;117:291-296; DKA resolved in about 10-11 h (mean)"
+    }
+   ]
+  },
+  {
+   "id": "los.gp.sofa_gt11_death",
+   "role": "G+",
+   "direction": "shorter",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_total_24h",
+     ">",
+     11,
+     "sofa_gt11"
+    ]
+   ],
+   "premise": "A SOFA score above 11 carries an ICU mortality above 80%; since death ends the ICU stay, a very high SOFA can argue for a short remaining stay (death) though survivors of such states stay long.",
+   "horizon": "SOFA >11: ICU mortality (Ferreira 2001); the source establishes death, not length of stay or time to death. Argues shorter only through death ending the stay",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA mortality",
+     "citation": "Ferreira FL et al. Serial evaluation of the SOFA score to predict outcome in critically ill patients. JAMA 2001;286:1754-1758; initial and highest SOFA > 11: mortality > 80%"
+    }
+   ]
+  },
+  {
+   "id": "los.gp.brainstem_death_pathway",
+   "role": "G+",
+   "direction": "shorter",
+   "strength": "supporting",
+   "when": [
+    [
+     "gcs_min_24h",
+     "<=",
+     8,
+     "gcs_severe"
+    ],
+    [
+     "pupil_nonreactive_24h",
+     "==",
+     1
+    ],
+    [
+     "sofa_cns_24h",
+     ">=",
+     3
+    ]
+   ],
+   "premise": "Severe coma with a non-reactive pupil is the strongest published predictor of death after brain injury; death (or brain-death determination) would end the stay, so the remaining stay may be short, though survivors in vegetative states stay long.",
+   "horizon": "IMPACT: 6-month mortality, not ICU stay or time to death; argues shorter only through death ending the stay",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "IMPACT core model",
+     "citation": "Steyerberg EW et al. Predicting outcome after traumatic brain injury: the IMPACT database. PLoS Med 2008;5:e165; motor score and pupillary reactivity are the strongest predictors (6-month mortality)"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.sedation_sofa",
+   "role": "G-",
+   "attacks": "los.gp.sofa_gt11_death",
+   "when": [
+    [
+     "sofa_cns_24h",
+     ">=",
+     3
+    ],
+    [
+     "rass_min_24h",
+     "<=",
+     -4,
+     "rass_deep_sedation"
+    ]
+   ],
+   "premise": "The CNS component of the SOFA is raised under deep sedation (RASS -4 or -5) and does not reflect brain failure, so the high total overstates the death risk.",
+   "horizon": "RASS sedation depth; SOFA assumes GCS before sedation (Vincent 1996)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "RASS",
+     "citation": "Sessler CN et al. The Richmond Agitation-Sedation Scale. Am J Respir Crit Care Med 2002;166:1338-1344; -4 deep sedation, -5 unarousable"
+    },
+    {
+     "system": "risk_table",
+     "id": "SOFA CNS item",
+     "citation": "Vincent JL et al. Intensive Care Med 1996;22:707-710; Glasgow Coma Scale item, to be scored without sedation"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.sedation_coma",
+   "role": "G-",
+   "attacks": "los.gp.brainstem_death_pathway",
+   "when": [
+    [
+     "rass_min_24h",
+     "<=",
+     -4,
+     "rass_deep_sedation"
+    ]
+   ],
+   "premise": "A low GCS under deep sedation (RASS -4 or -5) does not establish coma from brain injury, so the brainstem-death pathway is not established.",
+   "horizon": "RASS sedation depth, definition of deep sedation",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "RASS",
+     "citation": "Sessler CN et al. The Richmond Agitation-Sedation Scale. Am J Respir Crit Care Med 2002;166:1338-1344; -4 deep sedation, -5 unarousable"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.dka_lactic",
+   "role": "G-",
+   "attacks": "los.gp.dka_short_course",
+   "when": [
+    [
+     "lactate_max_24h",
+     ">=",
+     4,
+     "ssc_lactate_hypoperfusion"
+    ]
+   ],
+   "premise": "Lactate of 4 mmol/L or more means the acidosis may be lactic (hypoperfusion) rather than ketoacidosis, so the short DKA course is not established.",
+   "horizon": "Surviving Sepsis Campaign 2021: lactate >= 4 as hypoperfusion marker",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "SSC 2021",
+     "citation": "Evans L et al. Surviving Sepsis Campaign: International Guidelines 2021. Crit Care Med 2021;49:e1063-e1143"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.dka_organ_dysfunction",
+   "role": "G-",
+   "attacks": "los.gp.dka_short_course",
+   "when": [
+    [
+     "sofa_delta_24h",
+     ">=",
+     2,
+     "sepsis3_organ_dysfunction"
+    ]
+   ],
+   "premise": "An acute SOFA rise of 2 or more points signals a precipitating illness such as sepsis with organ dysfunction, so uncomplicated DKA resolution within a day is not established.",
+   "horizon": "Sepsis-3: acute SOFA change >= 2 = organ dysfunction",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. JAMA 2016;315(8):801-810"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.ards_cardiac",
+   "role": "G-",
+   "attacks": "los.gp.ards_vent_course",
+   "when": [
+    [
+     "hx_heart_failure",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Berlin ARDS requires that the respiratory failure is not fully explained by cardiac failure or fluid overload; with heart failure coded earlier, the hypoxaemia may be cardiogenic oedema that clears in days, so the ARDS course is not established.",
+   "horizon": "Berlin ARDS: exclusion of cardiac failure / fluid overload as full explanation",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Berlin ARDS definition",
+     "citation": "ARDS Definition Task Force (Ranieri VM et al.). Acute respiratory distress syndrome: the Berlin Definition. JAMA 2012;307(23):2526-2533; severity by PaO2/FiO2 with PEEP >= 5 cmH2O, duration of ventilation in survivors by severity"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.ards_cardiac_severe",
+   "role": "G-",
+   "attacks": "los.gp.ards_severe_course",
+   "when": [
+    [
+     "hx_heart_failure",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Berlin ARDS requires that the respiratory failure is not fully explained by cardiac failure or fluid overload; with heart failure coded earlier the severe ARDS course is not established.",
+   "horizon": "Berlin ARDS: exclusion of cardiac failure / fluid overload as full explanation",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Berlin ARDS definition",
+     "citation": "ARDS Definition Task Force (Ranieri VM et al.). Acute respiratory distress syndrome: the Berlin Definition. JAMA 2012;307(23):2526-2533; severity by PaO2/FiO2 with PEEP >= 5 cmH2O, duration of ventilation in survivors by severity"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.death_competes_ards",
+   "role": "G-",
+   "attacks": "los.gp.ards_vent_course",
+   "when": [
+    [
+     "sofa_total_24h",
+     ">",
+     11,
+     "sofa_gt11"
+    ]
+   ],
+   "premise": "A SOFA above 11 carries an ICU mortality above 80%, and death ends the ICU stay, so the long-course premise does not establish a longer stay.",
+   "horizon": "SOFA >11: ICU mortality (Ferreira 2001); competing risk of death ending the stay. Death also ends the ICU stay; this clause is a competing-risk defeater for the course-duration premise.",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA mortality",
+     "citation": "Ferreira FL et al. Serial evaluation of the SOFA score to predict outcome in critically ill patients. JAMA 2001;286:1754-1758; initial and highest SOFA > 11: mortality > 80%"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.death_competes_trach",
+   "role": "G-",
+   "attacks": "los.gp.trach_prolonged_weaning",
+   "when": [
+    [
+     "sofa_total_24h",
+     ">",
+     11,
+     "sofa_gt11"
+    ]
+   ],
+   "premise": "A SOFA above 11 carries an ICU mortality above 80%, and death ends the ICU stay, so the long-course premise does not establish a longer stay.",
+   "horizon": "SOFA >11: ICU mortality (Ferreira 2001); competing risk of death ending the stay. Death also ends the ICU stay; this clause is a competing-risk defeater for the course-duration premise.",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA mortality",
+     "citation": "Ferreira FL et al. Serial evaluation of the SOFA score to predict outcome in critically ill patients. JAMA 2001;286:1754-1758; initial and highest SOFA > 11: mortality > 80%"
+    }
+   ]
+  },
+  {
+   "id": "los.gm.death_competes_perci",
+   "role": "G-",
+   "attacks": "los.gp.persistent_critical_illness",
+   "when": [
+    [
+     "sofa_total_24h",
+     ">",
+     11,
+     "sofa_gt11"
+    ]
+   ],
+   "premise": "A SOFA above 11 carries an ICU mortality above 80%, and death ends the ICU stay, so the long-course premise does not establish a longer stay.",
+   "horizon": "SOFA >11: ICU mortality (Ferreira 2001); competing risk of death ending the stay. Death also ends the ICU stay; this clause is a competing-risk defeater for the course-duration premise.",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA mortality",
+     "citation": "Ferreira FL et al. Serial evaluation of the SOFA score to predict outcome in critically ill patients. JAMA 2001;286:1754-1758; initial and highest SOFA > 11: mortality > 80%"
+    }
+   ]
+  }
+ ]
+}

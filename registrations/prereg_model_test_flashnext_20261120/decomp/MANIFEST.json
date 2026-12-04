@@ -1,0 +1,37 @@
+{
+ "status": "FROZEN",
+ "design_frozen_at": "2026-11-20T12:54:29",
+ "files": {
+  "prereg_model_test_flashnext_20261120/decomp/PREREG.md": "420de25f87c59610dc57d73c4ee7ac95d78eb99c657838c7d1da41e73db5bf1e",
+  "prereg_model_test_flashnext_20261120/decomp/ARMS.json": "ada65b4380b01a8b98d01d4d1f7f27f9bc13a0ff9e7e599a44be612e04e8de41",
+  "prereg_model_test_flashnext_20261120/decomp/FILES.json": "c7f4c478e01cade023bcb48621ec3c8e436cfa54eb4e58b397fc828cf6c8f983",
+  "prereg_model_test_flashnext_20261120/decomp/finalize.sh": "5fd22c4820aad9aa88cb645a6b8bbbca579da9b12b2aa93006b1501c5a2dda34",
+  "three_arm_20261115/prog_think.py": "e82fab5fd0b44a335561f0fac57f47501b14c05bbfd7e7def673690a6eb7507d",
+  "three_arm_20261115/prog_arms.py": "3b982ca4f6de06994a8c5b13dd46a871c25108f1f3fe8f8d1ae49d87735f7009",
+  "three_arm_20261115/think_call.py": "a5e9e296f7abdc4e7b21dd6bcd9925d8ba735e13e48c3c066fc762df2964e86a",
+  "three_arm_20261115/score_multi.py": "1aa18a0a31a78add0d84f0a3bcb2a9465cf5334e61f4be3f1e4fbb00323b15f7",
+  "three_arm_20261115/prereg_tool.py": "0f8e5d97251c6de818fd04db67867b1cf92d244a8bf90beac30bf4682414e263",
+  "medmod_three_tasks_20261113/llm_judge_v4.py": "de02f9e030cfa084f01d34bba681b3f5c9628064ab7fdf9c09e1d12e34453b58",
+  "medmod_three_tasks_20261113/scc_points.py": "1f1ed1f9336869ff7022a46cdcb97b4355d463776e64c0b8eb76bc8cb1e223d5",
+  "medmod_three_tasks_20261113/scc_points_los.py": "755f9ce3d3ecabd817bff6916830ce4d5963bbe5171dbbb6142ad2f2a086e0fa",
+  "medmod_three_tasks_20261113/scc_en.py": "c8787c9bf59bb8ac9db33b334a683f0a7a4308ddb0ac80f10039765e36e25b34",
+  "medmod_three_tasks_20261113/scc_pass.py": "2904142324dcf1e93b0a33be79ff9d2dee54351009fae8a6762c6e4da8c83327",
+  "medmod_three_tasks_20261113/scc_native3.py": "2f062d261a8874d1eb7aeb014671db7e923ef834a4f83e2397ddab853854866b",
+  "medmod_three_tasks_20261113/deadlock_census.py": "63f0dbada015eb5db11c4975285460f26bfa012653031ca6972dbedadda51a5a",
+  "medmod_three_tasks_20261113/state_ceiling.py": "726e6746309653c21c35125e5d0e328b10d22d6a9f14407cbaf5103313903a44",
+  "medmod_three_tasks_20261113/_private/ledger_first_sample/test_decomp.parquet": "af9a3dd65a0015ded139c9092e8ca8d7bdab222330b0cd11ae845459661a9448",
+  "medmod_three_tasks_20261113/_private/state_features_pop/test_decomp.parquet": "a8f86d0019528f6c64b82aa092dca719c859f51bc785275341f284677018f3b8",
+  "dkg_task_20261117/model_switch.py": "46a9f267035ef82af92573db74c04c6cea8c8be6c9a6e979ade768adcdd5d5e7",
+  "prereg_model_test_flashnext_20261120/run_arms.sh": "47509d1d885e631103adf237ab9f54e8e5ed1f4c2098bae1a73067ad4443554f",
+  "model_test_20261120/model_test_secondary.py": "df38eabc1ce514414433ad649b82b7574a60c5dc35b23661eb2642e2c6caf608"
+ },
+ "outputs_frozen_at": "2026-11-20T17:48:23",
+ "folders": {
+  "three_arm_20261115/_private/S_think_decomp_test@flashnext": "d70b3b368546af6987b28b4dba3e9c1b7f6588384b7a6806706063dd657e81c9",
+  "three_arm_20261115/_private/S_think_decomp_test": "9c246d638624865a22e3b905bb57c1833569ad0e1b382e2894a1f652c66f2201"
+ },
+ "outputs": {
+  "three_arm_20261115/_private/S_think_decomp_test@flashnext": 1237,
+  "three_arm_20261115/_private/S_think_decomp_test": 1237
+ }
+}

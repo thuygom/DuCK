@@ -1,0 +1,28 @@
+{
+ "status": "FROZEN",
+ "design_frozen_at": "2026-11-20T12:54:29",
+ "files": {
+  "prereg_model_test_flashnext_20261120/pheno/PREREG.md": "160ce032bb5a60bd8e935b1ca6026ed9ca9d81e3fea1c86ecea2842f4871c3ce",
+  "prereg_model_test_flashnext_20261120/pheno/ARMS.json": "39b54c680fd415f69b47c3291723348fb30a7faadaa7b7714b107d6016cfaaff",
+  "prereg_model_test_flashnext_20261120/pheno/FILES.json": "ee7454478590ed4d2a1164f31b668e09cb266f625a5f5f403c5d4b60a450f949",
+  "prereg_model_test_flashnext_20261120/pheno/finalize.sh": "dc8da87ed279506ab9cc23810d73062703ef8705dec7aa7351ce02c7c4334488",
+  "prompt_lab_20261115/lab.py": "22a3da2666a46e6ec22d83e6828300fd953b72999ad2ca2e27a6e6ac6dfc69e4",
+  "prompt_lab_20261115/tasks/pheno.py": "76a50b196f971f70c620ac095461486143ae3a80a70aba9b564cf62de4198bc4",
+  "prompt_lab_20261115/variants/pheno/r_route_long_nohist.py": "8bc63e67abc90682c83125c358d0733f14bbdda0af5369b13b6cd6cfeb72a7a3",
+  "three_arm_20261115/prereg_tool.py": "0f8e5d97251c6de818fd04db67867b1cf92d244a8bf90beac30bf4682414e263",
+  "prompt_lab_20261115/_private/pheno/test/points.parquet": "e0cbef54596ee951fd60769ecc95851ae3afa3b53ec447bf75a528ccba93f6ae",
+  "dkg_task_20261117/model_switch.py": "46a9f267035ef82af92573db74c04c6cea8c8be6c9a6e979ade768adcdd5d5e7",
+  "prereg_model_test_flashnext_20261120/run_arms.sh": "47509d1d885e631103adf237ab9f54e8e5ed1f4c2098bae1a73067ad4443554f",
+  "dkg_task_20261117/lab_model.py": "507d455b14fbc540f60419516009f7117577b07b0fe1bb78038a8e0949eba54a",
+  "model_test_20261120/score_pheno_model_test.py": "7812b0f6b42c5a6a6c6f93e5dc390952b9708e7d7ed01c91da5ee60a2d74437f"
+ },
+ "outputs_frozen_at": "2026-11-20T13:16:44",
+ "folders": {
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67@flashnext/test": "a6a41c6fcb4b6241e62d26802f8564d586b2630b9c9c35f351163dbcbc7d24de",
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test": "cd5a5e1cdd293beb5339f6f54f8786f0a125d6145c15bf2a2f0db449f83cb1d4"
+ },
+ "outputs": {
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67@flashnext/test": 167,
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test": 167
+ }
+}

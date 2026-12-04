@@ -1,0 +1,23 @@
+{
+ "task": "los",
+ "split": "test",
+ "model": "baichuan",
+ "arms": {
+  "S": "S_think_los_test@baichuan",
+  "S27": "S_think_los_test"
+ },
+ "primary": [
+  "S",
+  "N"
+ ],
+ "secondary": [
+  [
+   "S",
+   "S27"
+  ],
+  [
+   "S27",
+   "N"
+  ]
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "task": "decomp",
+ "split": "test",
+ "arms": {
+  "S": "S_think_decomp_test",
+  "G": "G_think_decomp_test",
+  "K": "K_think_decomp_test",
+  "F": "F_think_decomp_test"
+ },
+ "primary": [
+  "S",
+  "N"
+ ],
+ "secondary": [
+  [
+   "G",
+   "K"
+  ],
+  [
+   "S",
+   "F"
+  ],
+  [
+   "F",
+   "G"
+  ],
+  [
+   "G",
+   "N"
+  ],
+  [
+   "K",
+   "N"
+  ],
+  [
+   "S",
+   "G"
+  ]
+ ]
+}

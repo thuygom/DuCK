@@ -1,0 +1,2 @@
+{"task": "pheno", "split": "test", "arms": {"S": "r_route_long_nohist@8bc63e67", "G": "g_record@928a3f9c"}, "primary": ["S", "G"], "secondary": [["S", "N"], ["G", "N"]],
+ "outputs_under": "lab", "lab_dirs": ["prompt_lab_20261115/_private/out/pheno/g_record@928a3f9c/test", "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test"]}

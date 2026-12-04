@@ -1,0 +1,195 @@
+{
+ "task": "pheno",
+ "source": "EVIDAR-argument-20261111/code/configs/evidar_argument_kg_v2.json (tasks.phenotyping, active clauses), instantiated per label that carries forward",
+ "note": "Phenotyping predicts, for each of 25 condition groups, whether it is coded among the discharge diagnoses of this admission. Clause direction is for the clause label only. Acute labels (15) are not listed: their history clauses are undercut by pheno.acute_not_carried (they do not carry forward).",
+ "labels_carried": [
+  "Cardiac_dysrhythmias",
+  "Chronic_kidney_disease",
+  "Chronic_obstructive_pulmonary_disease_and_bronchiectasis",
+  "Conduction_disorders",
+  "Congestive_heart_failure_nonhypertensive",
+  "Coronary_atherosclerosis_and_other_heart_disease",
+  "Diabetes_mellitus_with_complications",
+  "Diabetes_mellitus_without_complication",
+  "Disorders_of_lipid_metabolism",
+  "Essential_hypertension",
+  "Hypertension_with_complications_and_secondary_hypertension"
+ ],
+ "clauses": [
+  {
+   "id": "pheno.history.coded@Cardiac_dysrhythmias",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Cardiac_dysrhythmias",
+   "premise": "'Cardiac dysrhythmias' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Cardiac_dysrhythmias",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Cardiac_dysrhythmias",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Cardiac dysrhythmias'."
+  },
+  {
+   "id": "pheno.history.coded@Chronic_kidney_disease",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Chronic_kidney_disease",
+   "premise": "'Chronic kidney disease' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Chronic_kidney_disease",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Chronic_kidney_disease",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Chronic kidney disease'."
+  },
+  {
+   "id": "pheno.history.coded@Chronic_obstructive_pulmonary_disease_and_bronchiectasis",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Chronic_obstructive_pulmonary_disease_and_bronchiectasis",
+   "premise": "'Chronic obstructive pulmonary disease and bronchiectasis' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Chronic_obstructive_pulmonary_disease_and_bronchiectasis",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Chronic_obstructive_pulmonary_disease_and_bronchiectasis",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Chronic obstructive pulmonary disease and bronchiectasis'."
+  },
+  {
+   "id": "pheno.history.coded@Conduction_disorders",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Conduction_disorders",
+   "premise": "'Conduction disorders' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Conduction_disorders",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Conduction_disorders",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Conduction disorders'."
+  },
+  {
+   "id": "pheno.history.coded@Congestive_heart_failure_nonhypertensive",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Congestive_heart_failure_nonhypertensive",
+   "premise": "'Congestive heart failure nonhypertensive' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Congestive_heart_failure_nonhypertensive",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Congestive_heart_failure_nonhypertensive",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Congestive heart failure nonhypertensive'."
+  },
+  {
+   "id": "pheno.history.coded@Coronary_atherosclerosis_and_other_heart_disease",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Coronary_atherosclerosis_and_other_heart_disease",
+   "premise": "'Coronary atherosclerosis and other heart disease' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Coronary_atherosclerosis_and_other_heart_disease",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Coronary_atherosclerosis_and_other_heart_disease",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Coronary atherosclerosis and other heart disease'."
+  },
+  {
+   "id": "pheno.history.coded@Diabetes_mellitus_with_complications",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Diabetes_mellitus_with_complications",
+   "premise": "'Diabetes mellitus with complications' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Diabetes_mellitus_with_complications",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Diabetes_mellitus_with_complications",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Diabetes mellitus with complications'."
+  },
+  {
+   "id": "pheno.history.coded@Diabetes_mellitus_without_complication",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Diabetes_mellitus_without_complication",
+   "premise": "'Diabetes mellitus without complication' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Diabetes_mellitus_without_complication",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Diabetes_mellitus_without_complication",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Diabetes mellitus without complication'."
+  },
+  {
+   "id": "pheno.history.coded@Disorders_of_lipid_metabolism",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Disorders_of_lipid_metabolism",
+   "premise": "'Disorders of lipid metabolism' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Disorders_of_lipid_metabolism",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Disorders_of_lipid_metabolism",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Disorders of lipid metabolism'."
+  },
+  {
+   "id": "pheno.history.coded@Essential_hypertension",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Essential_hypertension",
+   "premise": "'Essential hypertension' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Essential_hypertension",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Essential_hypertension",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Essential hypertension'."
+  },
+  {
+   "id": "pheno.history.coded@Hypertension_with_complications_and_secondary_hypertension",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Hypertension_with_complications_and_secondary_hypertension",
+   "premise": "'Hypertension with complications and secondary hypertension' was coded in an admission discharged before the current admission."
+  },
+  {
+   "id": "pheno.history.not_coded@Hypertension_with_complications_and_secondary_hypertension",
+   "role": "G+",
+   "direction": "negative",
+   "label": "Hypertension_with_complications_and_secondary_hypertension",
+   "premise": "At least one earlier admission exists in this hospital record and none of them carries 'Hypertension with complications and secondary hypertension'."
+  },
+  {
+   "id": "pheno.criterion.rhythm",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Cardiac_dysrhythmias",
+   "premise": "Atrial fibrillation or flutter was charted from the bedside monitor during this ICU stay."
+  },
+  {
+   "id": "pheno.criterion.ntprobnp",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Congestive_heart_failure_nonhypertensive",
+   "premise": "NT-proBNP measured during this admission exceeded the age-specific rule-in value for acute heart failure."
+  },
+  {
+   "id": "pheno.criterion.egfr",
+   "role": "G+",
+   "direction": "positive",
+   "label": "Chronic_kidney_disease",
+   "premise": "Before this admission the estimated GFR was below 60 on two dates at least 90 days apart."
+  }
+ ]
+}

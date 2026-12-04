@@ -1,0 +1,38 @@
+{
+ "status": "FROZEN",
+ "design_frozen_at": "2026-11-20T18:48:29",
+ "files": {
+  "prereg_model_test_baichuan_20261120/los/PREREG.md": "451b3b914945550a5d300e1b2595fe19ee53920b62cfc64666d29bd900d3598f",
+  "prereg_model_test_baichuan_20261120/los/ARMS.json": "a1bf15c77064a1b361693299b6be5be9bc81b7de52abb033e322428768733dd2",
+  "prereg_model_test_baichuan_20261120/los/FILES.json": "d2d6d98a99e3ed8dc5ef0f19b79b2f64342318f9b918fc34aeac97b500868782",
+  "prereg_model_test_baichuan_20261120/los/finalize.sh": "c750a1b4f7ea43f030d57037151255cdf8029898b142e67fce07e9c260b7cd59",
+  "three_arm_20261115/prog_think.py": "e82fab5fd0b44a335561f0fac57f47501b14c05bbfd7e7def673690a6eb7507d",
+  "three_arm_20261115/prog_arms.py": "3b982ca4f6de06994a8c5b13dd46a871c25108f1f3fe8f8d1ae49d87735f7009",
+  "three_arm_20261115/think_call.py": "a5e9e296f7abdc4e7b21dd6bcd9925d8ba735e13e48c3c066fc762df2964e86a",
+  "three_arm_20261115/score_multi.py": "1aa18a0a31a78add0d84f0a3bcb2a9465cf5334e61f4be3f1e4fbb00323b15f7",
+  "three_arm_20261115/prereg_tool.py": "0f8e5d97251c6de818fd04db67867b1cf92d244a8bf90beac30bf4682414e263",
+  "medmod_three_tasks_20261113/llm_judge_v4.py": "de02f9e030cfa084f01d34bba681b3f5c9628064ab7fdf9c09e1d12e34453b58",
+  "medmod_three_tasks_20261113/scc_points.py": "1f1ed1f9336869ff7022a46cdcb97b4355d463776e64c0b8eb76bc8cb1e223d5",
+  "medmod_three_tasks_20261113/scc_points_los.py": "755f9ce3d3ecabd817bff6916830ce4d5963bbe5171dbbb6142ad2f2a086e0fa",
+  "medmod_three_tasks_20261113/scc_en.py": "c8787c9bf59bb8ac9db33b334a683f0a7a4308ddb0ac80f10039765e36e25b34",
+  "medmod_three_tasks_20261113/scc_pass.py": "2904142324dcf1e93b0a33be79ff9d2dee54351009fae8a6762c6e4da8c83327",
+  "medmod_three_tasks_20261113/scc_native3.py": "2f062d261a8874d1eb7aeb014671db7e923ef834a4f83e2397ddab853854866b",
+  "medmod_three_tasks_20261113/deadlock_census.py": "63f0dbada015eb5db11c4975285460f26bfa012653031ca6972dbedadda51a5a",
+  "medmod_three_tasks_20261113/state_ceiling.py": "726e6746309653c21c35125e5d0e328b10d22d6a9f14407cbaf5103313903a44",
+  "medmod_three_tasks_20261113/_private/ledger_first_sample/test_los.parquet": "e41c2075afabc468b6190ac1f1548bdfe54d9726f3108beb493ec59516633cb8",
+  "medmod_three_tasks_20261113/_private/state_features_pop/test_los.parquet": "0a28d9f3127e045860eb8f9a09b5d851e091b81f633022cf11471d639d1f9b6c",
+  "dkg_task_20261117/model_switch.py": "46a9f267035ef82af92573db74c04c6cea8c8be6c9a6e979ade768adcdd5d5e7",
+  "model_test_20261120/baichuan_exec.py": "59cf5b2aac9a6abcadb600098a66cdfc3a8a0f0d5953b17398c3f23f8eed2eab",
+  "prereg_model_test_baichuan_20261120/run_arms.sh": "e3f8346e400b9f883c8e035df569d74aee351e36260350ff0d13b6fb5974c84b",
+  "model_test_20261120/model_test_secondary.py": "df38eabc1ce514414433ad649b82b7574a60c5dc35b23661eb2642e2c6caf608"
+ },
+ "outputs_frozen_at": "2026-11-20T21:42:52",
+ "folders": {
+  "three_arm_20261115/_private/S_think_los_test@baichuan": "03c2253e25f248b0b9515f36e2c7822d59552560996e10466514cdaba0b9795b",
+  "three_arm_20261115/_private/S_think_los_test": "a8c7436bf8de470dad3e55e797022915d1136c0ab2a8ed5195269a7eaefa599d"
+ },
+ "outputs": {
+  "three_arm_20261115/_private/S_think_los_test@baichuan": 921,
+  "three_arm_20261115/_private/S_think_los_test": 921
+ }
+}

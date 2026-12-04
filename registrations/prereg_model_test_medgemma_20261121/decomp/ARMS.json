@@ -1,0 +1,23 @@
+{
+ "task": "decomp",
+ "split": "test",
+ "model": "medgemma",
+ "arms": {
+  "S": "S_think_decomp_test@medgemma",
+  "S27": "S_think_decomp_test"
+ },
+ "primary": [
+  "S",
+  "N"
+ ],
+ "secondary": [
+  [
+   "S",
+   "S27"
+  ],
+  [
+   "S27",
+   "N"
+  ]
+ ]
+}

@@ -1,0 +1,1486 @@
+{
+ "task": "ihm",
+ "work_order_sha256": "f9ef4d02a89c1f162b1b8d3f95ab61b0ab9c5f19b5e96adf943e2c563faafa5f",
+ "proposer": "agent-blind-ihm",
+ "task_knowledge": "The outcome is death before leaving the hospital, judged once 48 h after ICU admission from the first 48 h. Severity scores built for hospital mortality (SAPS II, APACHE II) match this outcome; SOFA studies (Ferreira 2001) measured ICU mortality, so hospital mortality is at least as high and a low SOFA does not guarantee survival to discharge. Each clause says which score item it uses; weigh a clause as supporting evidence, not as a verdict, and weigh several independent severity items more than one. A defeater that holds means the attacked finding does not carry its usual weight (sedation, chronic baseline, recovered course, treatment-produced normal values). Decisions of this admission such as code status are not part of the evidence.",
+ "criteria": {
+  "saps2_gcs_le8": {
+   "column": "gcs_min_24h",
+   "op": "<=",
+   "value": 8,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Glasgow Coma Score item: <6 = 26 points, 6-8 = 13 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_gcs_ge14": {
+   "column": "gcs_min_24h",
+   "op": ">=",
+   "value": 14,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Glasgow Coma Score item: 14-15 = 0 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_age_ge80": {
+   "column": "age",
+   "op": ">=",
+   "value": 80,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Age item: >=80 = 18 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_age_lt40": {
+   "column": "age",
+   "op": "<",
+   "value": 40,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Age item: <40 = 0 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_urine_lt500": {
+   "column": "urine_ml_24h",
+   "op": "<",
+   "value": 500,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Urinary output item: <0.500 L/day = 11 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_urine_ge1000": {
+   "column": "urine_ml_24h",
+   "op": ">=",
+   "value": 1000,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Urinary output item: >=1.000 L/day = 0 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_bun_ge84": {
+   "column": "bun_max_24h",
+   "op": ">=",
+   "value": 84,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Serum urea item: >=30 mmol/L (1.8 g/L) = 10 points; 30 mmol/L urea = about 84 mg/dL BUN (unit conversion, not in the paper)",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_bun_lt28": {
+   "column": "bun_max_24h",
+   "op": "<",
+   "value": 28,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Serum urea item: <10 mmol/L (0.6 g/L) = 0 points; 10 mmol/L urea = about 28 mg/dL BUN (unit conversion)",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_hco3_lt15": {
+   "column": "bicarbonate_min_24h",
+   "op": "<",
+   "value": 15,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Serum bicarbonate item: <15 mEq/L = 6 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_hco3_ge20": {
+   "column": "bicarbonate_min_24h",
+   "op": ">=",
+   "value": 20,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Serum bicarbonate item: >=20 mEq/L = 0 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_bili_ge6": {
+   "column": "bilirubin_max_24h",
+   "op": ">=",
+   "value": 6,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Bilirubin item: >=6 mg/dL (102.6 umol/L) = 9 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_wbc_lt1": {
+   "column": "wbc_max_24h",
+   "op": "<",
+   "value": 1,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); White blood cell item: <1.0 x10^3/mm3 = 12 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_wbc_ge20": {
+   "column": "wbc_max_24h",
+   "op": ">=",
+   "value": 20,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); White blood cell item: >=20.0 x10^3/mm3 = 3 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_sbp_lt70": {
+   "column": "sbp_min_24h",
+   "op": "<",
+   "value": 70,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Systolic blood pressure item: <70 mmHg = 13 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "saps2_sbp_ge100": {
+   "column": "sbp_min_24h",
+   "op": ">=",
+   "value": 100,
+   "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II); Systolic blood pressure item: 100-199 mmHg = 0 points",
+   "outcome_horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)"
+  },
+  "ferreira_sofa_gt11": {
+   "column": "sofa_total_24h",
+   "op": ">",
+   "value": 11,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; highest SOFA score categories (highest score >11 = top mortality band)",
+   "outcome_horizon": "ICU mortality (not hospital), single Belgian ICU, 352 patients, SOFA on admission and every 48 h"
+  },
+  "ferreira_sofa_le6": {
+   "column": "sofa_total_24h",
+   "op": "<=",
+   "value": 6,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; initial/total SOFA score bands (0-6 = lowest mortality band)",
+   "outcome_horizon": "ICU mortality (not hospital), single Belgian ICU"
+  },
+  "ferreira_sofa_increase": {
+   "column": "sofa_delta_24h",
+   "op": ">",
+   "value": 0,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; change of SOFA during the first 48 h: increase",
+   "outcome_horizon": "ICU mortality; increase in the first 48 h predicted mortality of at least 50%"
+  },
+  "ferreira_sofa_decrease": {
+   "column": "sofa_delta_24h",
+   "op": "<",
+   "value": 0,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; change of SOFA during the first 48 h: decrease",
+   "outcome_horizon": "ICU mortality; decrease in the first 48 h with initial SOFA <=11 carried mortality below 6%"
+  },
+  "ferreira_prev_sofa_le11": {
+   "column": "sofa_total_previous_24h",
+   "op": "<=",
+   "value": 11,
+   "citation": "Ferreira FL et al. JAMA 2001;286:1754-1758; exception for initial SOFA above 11 in the decreasing-score group",
+   "outcome_horizon": "ICU mortality"
+  },
+  "rass_deep_sedation": {
+   "column": "rass_last",
+   "op": "<=",
+   "value": -3,
+   "citation": "Sessler CN et al. Am J Respir Crit Care Med 2002;166:1338-1344; RASS -3 = moderate sedation (movement but no eye contact to voice), -4/-5 deeper",
+   "outcome_horizon": "sedation scale validity; not a mortality outcome"
+  },
+  "gcs_motor_obeys": {
+   "column": "gcs_motor_min_24h",
+   "op": ">=",
+   "value": 6,
+   "citation": "Teasdale G, Jennett B. Lancet 1974;2:81-84; best motor response 6 = obeys commands",
+   "outcome_horizon": "coma assessment; not a mortality outcome"
+  }
+ },
+ "clauses": [
+  {
+   "id": "ihm.gp.gcs_severe",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "gcs_min_24h",
+     "<=",
+     8,
+     "saps2_gcs_le8"
+    ]
+   ],
+   "premise": "Lowest GCS in the last 24 h is 8 or less (SAPS II gives 13 points for 6-8 and 26 for below 6, the largest single item), which argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.age_ge80",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "age",
+     ">=",
+     80,
+     "saps2_age_ge80"
+    ]
+   ],
+   "premise": "Age 80 or more carries the heaviest SAPS II age weight (18 points), which argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.cancer_heme",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Metastatic cancer (9 SAPS II points) or hematologic malignancy (10 points) coded in an earlier admission argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ],
+   "when_any": [
+    [
+     [
+      "hx_metastatic_cancer",
+      "==",
+      1
+     ]
+    ],
+    [
+     [
+      "hx_hematologic_malignancy",
+      "==",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ihm.gp.organ_insufficiency_chronic",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "premise": "Cirrhosis / severe liver disease, immunosuppression or dialysis-dependent kidney disease coded earlier counts as severe chronic organ insufficiency or immunocompromise in the APACHE II chronic health item, which argues for death before discharge.",
+   "horizon": "APACHE II: hospital mortality (Knaus 1985, 13 US hospitals); the chronic health points apply to this item in a non-operative or emergency-surgery admission, which the columns cannot separate",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "APACHE II",
+     "citation": "Knaus WA et al. Crit Care Med 1985;13:818-829; chronic health evaluation (severe organ insufficiency or immunocompromised)"
+    }
+   ],
+   "when_any": [
+    [
+     [
+      "hx_cirrhosis_or_severe_liver",
+      "==",
+      1
+     ]
+    ],
+    [
+     [
+      "hx_immunosuppression",
+      "==",
+      1
+     ]
+    ],
+    [
+     [
+      "hx_chronic_kidney_disease_or_dialysis",
+      "==",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ihm.gp.multi_organ_failure",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when_any": [
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_resp_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_coag_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_liver_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ],
+    [
+     [
+      "sofa_cv_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_cns_24h",
+      ">=",
+      3
+     ],
+     [
+      "sofa_renal_24h",
+      ">=",
+      3
+     ]
+    ]
+   ],
+   "premise": "Three or more SOFA components are 3 or more (multiple organ failure), which argues for death before discharge.",
+   "horizon": "SOFA organ failure = component score >=3 (Vincent JL et al. Crit Care Med 1998;26:1793-1800) and Ferreira 2001: ICU mortality; hospital mortality is higher",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    },
+    {
+     "system": "risk_table",
+     "id": "SOFA organ failure",
+     "citation": "Vincent JL et al. Crit Care Med 1998;26:1793-1800 (component score >=3 = organ failure)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.sofa_gt11",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_total_24h",
+     ">",
+     11,
+     "ferreira_sofa_gt11"
+    ]
+   ],
+   "premise": "Total SOFA above 11 is in the highest mortality band of the serial SOFA study, which argues for death before discharge.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.sofa_rising",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_delta_24h",
+     ">",
+     0,
+     "ferreira_sofa_increase"
+    ],
+    [
+     "sofa_total_24h",
+     ">",
+     6,
+     "ferreira_sofa_le6"
+    ]
+   ],
+   "premise": "SOFA rose over the last 24 h while the total is above 6; an increase in SOFA during the first 48 h predicted mortality of at least 50% whatever the initial score.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.septic_shock_profile",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     1
+    ],
+    [
+     "lactate_max_24h",
+     ">",
+     2,
+     "sepsis3_shock_lactate"
+    ]
+   ],
+   "premise": "A vasopressor is running with lactate above 2 mmol/L (the Sepsis-3 septic shock profile), whose hospital mortality exceeded 40%; sepsis itself is not a column, so this is a profile match only.",
+   "horizon": "Sepsis-3 septic shock: hospital mortality >40% in the validation cohort (Singer 2016); applies to patients with sepsis",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. JAMA 2016;315:801-810; septic shock definition and Table/Fig hospital mortality"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.lactate_ge4",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "lactate_max_24h",
+     ">=",
+     4,
+     "ssc_lactate_hypoperfusion"
+    ]
+   ],
+   "premise": "Lactate of 4 mmol/L or more is the high-lactate band with the highest in-hospital mortality in infected patients.",
+   "horizon": "In-hospital mortality in patients with suspected infection (Mikkelsen 2009); non-septic cohorts not covered",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "lactate bands",
+     "citation": "Mikkelsen ME et al. Crit Care Med 2009;37:1670-1677; initial lactate <2.5 / 2.5-3.9 / >=4.0 vs in-hospital mortality"
+    },
+    {
+     "system": "guideline",
+     "id": "SSC 2021",
+     "citation": "Evans L et al. Crit Care Med 2021;49:e1063-e1143; lactate >=4 hypoperfusion"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.cv_sofa4",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_cv_24h",
+     "==",
+     4
+    ]
+   ],
+   "premise": "Cardiovascular SOFA of 4 (norepinephrine or epinephrine above 0.1 mcg/kg/min, or dopamine above 15) marks high-dose vasopressor need and argues for death before discharge.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    },
+    {
+     "system": "risk_table",
+     "id": "SOFA cardiovascular item",
+     "citation": "Vincent JL et al. Intensive Care Med 1996;22:707-710; cardiovascular score 4"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.renal_replacement",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "renal_replacement_24h",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Renal replacement therapy in the last 24 h (acute kidney injury treated with RRT in the ICU) carries a hospital mortality of about 60%.",
+   "horizon": "Hospital mortality, 54 ICUs in 23 countries, AKI needing RRT (Uchino 2005); the cohort was acute kidney injury, not chronic dialysis",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "BEST Kidney",
+     "citation": "Uchino S et al. JAMA 2005;294:813-818; hospital mortality 60.3% (figure from memory, not re-verified)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.oliguria",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "urine_ml_24h",
+     "<",
+     500,
+     "saps2_urine_lt500"
+    ]
+   ],
+   "premise": "Urine output under 500 mL in 24 h (11 SAPS II points) argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.bun_ge84",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "bun_max_24h",
+     ">=",
+     84,
+     "saps2_bun_ge84"
+    ]
+   ],
+   "premise": "BUN of 84 mg/dL or more (urea 30 mmol/L or more, 10 SAPS II points) argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.hco3_lt15",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "bicarbonate_min_24h",
+     "<",
+     15,
+     "saps2_hco3_lt15"
+    ]
+   ],
+   "premise": "Bicarbonate under 15 mEq/L (6 SAPS II points) argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.bilirubin_ge6",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "bilirubin_max_24h",
+     ">=",
+     6,
+     "saps2_bili_ge6"
+    ]
+   ],
+   "premise": "Bilirubin of 6 mg/dL or more (9 SAPS II points) argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.wbc_extreme",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when_any": [
+    [
+     [
+      "wbc_max_24h",
+      "<",
+      1,
+      "saps2_wbc_lt1"
+     ]
+    ],
+    [
+     [
+      "wbc_max_24h",
+      ">=",
+      20,
+      "saps2_wbc_ge20"
+     ]
+    ]
+   ],
+   "premise": "White cell count under 1 or 20 and above (x10^3/mm3; 12 and 3 SAPS II points) argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.sbp_lt70",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "sbp_min_24h",
+     "<",
+     70,
+     "saps2_sbp_lt70"
+    ]
+   ],
+   "premise": "Lowest systolic pressure under 70 mmHg (13 SAPS II points) argues for death before discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.pupils_nonreactive",
+   "role": "G+",
+   "direction": "positive",
+   "strength": "supporting",
+   "when": [
+    [
+     "pupil_charted_24h",
+     "==",
+     1
+    ],
+    [
+     "pupil_nonreactive_24h",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Charted non-reactive pupils are a grave neurological sign; the best published weight comes from traumatic brain injury cohorts, so this is supporting only for a general ICU population.",
+   "horizon": "IMPACT traumatic brain injury cohorts: 6-month mortality (not hospital mortality), brain-injured patients only",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "IMPACT prognostic model",
+     "citation": "Steyerberg EW et al. PLoS Med 2008;5:e165; pupillary reactivity predictor (detail not re-verified)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.low_sofa",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_total_24h",
+     "<=",
+     6,
+     "ferreira_sofa_le6"
+    ]
+   ],
+   "premise": "Total SOFA of 6 or less in the last 24 h lies in the lowest mortality band of the serial SOFA study and argues for survival to discharge.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.sofa_falling",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "when": [
+    [
+     "sofa_delta_24h",
+     "<",
+     0,
+     "ferreira_sofa_decrease"
+    ],
+    [
+     "sofa_total_previous_24h",
+     "<=",
+     11,
+     "ferreira_prev_sofa_le11"
+    ]
+   ],
+   "premise": "SOFA fell over the last 24 h from a starting value of 11 or less; a decrease in the first 48 h carried ICU mortality under 6% in that study, so it argues for survival.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.elective_admission",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "when": [
+    [
+     "admission_type",
+     "==",
+     "ELECTIVE"
+    ]
+   ],
+   "premise": "A scheduled (elective) admission carries 0 SAPS II admission-type points against 6 for medical and 8 for unscheduled surgical, so it argues for survival; the column does not show surgery, so it is only an approximation of the scheduled-surgical category.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.young_no_comorbidity",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "when": [
+    [
+     "age",
+     "<",
+     40,
+     "saps2_age_lt40"
+    ],
+    [
+     "hx_metastatic_cancer",
+     "==",
+     0
+    ],
+    [
+     "hx_hematologic_malignancy",
+     "==",
+     0
+    ],
+    [
+     "hx_immunosuppression",
+     "==",
+     0
+    ]
+   ],
+   "premise": "Age under 40 (0 SAPS II age points) with none of the SAPS II chronic-disease items coded earlier argues for survival.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gp.zero_point_physiology",
+   "role": "G+",
+   "direction": "negative",
+   "strength": "supporting",
+   "when": [
+    [
+     "gcs_min_24h",
+     ">=",
+     14,
+     "saps2_gcs_ge14"
+    ],
+    [
+     "sbp_min_24h",
+     ">=",
+     100,
+     "saps2_sbp_ge100"
+    ],
+    [
+     "urine_ml_24h",
+     ">=",
+     1000,
+     "saps2_urine_ge1000"
+    ],
+    [
+     "bicarbonate_min_24h",
+     ">=",
+     20,
+     "saps2_hco3_ge20"
+    ],
+    [
+     "bun_max_24h",
+     "<",
+     28,
+     "saps2_bun_lt28"
+    ],
+    [
+     "lactate_max_24h",
+     "<=",
+     2,
+     "sepsis3_shock_lactate"
+    ]
+   ],
+   "premise": "Consciousness, systolic pressure, urine output, bicarbonate and BUN are all in the zero-point bands of SAPS II and lactate is 2 mmol/L or less, which argues for survival to discharge.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs); absence of points lowers risk but later ward deaths still occur",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.gcs_sedated",
+   "role": "G-",
+   "attacks": "ihm.gp.gcs_severe",
+   "when": [
+    [
+     "rass_last",
+     "<=",
+     -3,
+     "rass_deep_sedation"
+    ]
+   ],
+   "premise": "The latest sedation depth is RASS -3 or lower, so the low GCS is partly drug effect and does not carry its usual SAPS II weight.",
+   "horizon": "SAPS II scores GCS before sedation (hospital mortality); RASS is a sedation scale, not a mortality outcome",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "RASS",
+     "citation": "Sessler CN et al. Am J Respir Crit Care Med 2002;166:1338-1344"
+    },
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.gcs_intubated_verbal",
+   "role": "G-",
+   "attacks": "ihm.gp.gcs_severe",
+   "when": [
+    [
+     "intubated_verbal_24h",
+     "==",
+     1
+    ],
+    [
+     "gcs_motor_min_24h",
+     ">=",
+     6,
+     "gcs_motor_obeys"
+    ]
+   ],
+   "premise": "The patient is intubated (verbal score estimated) and still obeys commands (motor 6), so the low total GCS reflects the untestable verbal part rather than coma.",
+   "horizon": "GCS motor 6 = obeys commands (Teasdale 1974); coma scale, not a mortality outcome; SAPS II uses the GCS without sedation",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "GCS",
+     "citation": "Teasdale G, Jennett B. Lancet 1974;2:81-84"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.oliguria_chronic_kidney",
+   "role": "G-",
+   "attacks": "ihm.gp.oliguria",
+   "when": [
+    [
+     "hx_chronic_kidney_disease_or_dialysis",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Chronic kidney disease or dialysis was coded earlier, so a low urine volume may be a chronic baseline and not new acute failure.",
+   "horizon": "SAPS II urine item was derived in general ICU patients for hospital mortality; chronic oliguria is not separated in the score",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    },
+    {
+     "system": "guideline",
+     "id": "KDIGO",
+     "citation": "KDIGO AKI guideline, Kidney Int Suppl 2012;2:1-138 (acute versus chronic kidney disease distinction)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.rrt_chronic_dialysis",
+   "role": "G-",
+   "attacks": "ihm.gp.renal_replacement",
+   "when": [
+    [
+     "hx_chronic_kidney_disease_or_dialysis",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Chronic kidney disease or dialysis was coded earlier, so the replacement therapy may be maintenance dialysis rather than acute kidney injury treated in the ICU.",
+   "horizon": "BEST Kidney 60% hospital mortality applies to acute kidney injury only (Uchino 2005)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "BEST Kidney",
+     "citation": "Uchino S et al. JAMA 2005;294:813-818"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.bun_chronic_kidney",
+   "role": "G-",
+   "attacks": "ihm.gp.bun_ge84",
+   "when": [
+    [
+     "hx_chronic_kidney_disease_or_dialysis",
+     "==",
+     1
+    ]
+   ],
+   "premise": "Chronic kidney disease or dialysis was coded earlier, so a high BUN may be chronic baseline uremia.",
+   "horizon": "SAPS II urea item: hospital mortality; chronic kidney disease is not separated",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.sbp_recovered",
+   "role": "G-",
+   "attacks": "ihm.gp.sbp_lt70",
+   "when": [
+    [
+     "map_min_last6h",
+     ">=",
+     65,
+     "sepsis3_shock_map"
+    ],
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     0
+    ]
+   ],
+   "premise": "Over the last 6 h the lowest MAP is 65 mmHg or more with no vasopressor running, so the low systolic pressure belongs to an earlier, recovered phase.",
+   "horizon": "Sepsis-3: MAP >=65 mmHg without vasopressor is the non-shock side of the definition (hospital mortality); recovery reading is an interpretation of the trend principle in Ferreira 2001",
+   "sources": [
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. JAMA 2016;315:801-810"
+    },
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.mof_improving",
+   "role": "G-",
+   "attacks": "ihm.gp.multi_organ_failure",
+   "when": [
+    [
+     "sofa_delta_24h",
+     "<",
+     0,
+     "ferreira_sofa_decrease"
+    ],
+    [
+     "sofa_total_previous_24h",
+     "<=",
+     11,
+     "ferreira_prev_sofa_le11"
+    ]
+   ],
+   "premise": "Total SOFA fell over the last 24 h, so the organ failure is recovering and does not carry its usual weight.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.pressor_stopped",
+   "role": "G-",
+   "attacks": "ihm.gp.cv_sofa4",
+   "when": [
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     0
+    ]
+   ],
+   "premise": "The vasopressor is no longer running, so the cardiovascular SOFA of 4 describes an earlier phase that has resolved.",
+   "horizon": "SOFA trend over the first 48 h (ICU mortality, Ferreira 2001); the pressor-stopped reading is an interpretation of that trend principle",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.low_sofa_old_or_cancer",
+   "role": "G-",
+   "attacks": "ihm.gp.low_sofa",
+   "premise": "Age 80 or more or a coded malignancy makes late hospital deaths more likely than the ICU-mortality bands of the SOFA study show.",
+   "horizon": "SOFA bands are ICU mortality (Ferreira 2001); SAPS II age and cancer weights are for hospital mortality",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    },
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    }
+   ],
+   "when_any": [
+    [
+     [
+      "age",
+      ">=",
+      80,
+      "saps2_age_ge80"
+     ]
+    ],
+    [
+     [
+      "hx_metastatic_cancer",
+      "==",
+      1
+     ]
+    ],
+    [
+     [
+      "hx_hematologic_malignancy",
+      "==",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ihm.gm.sofa_falling_hypoperfusion",
+   "role": "G-",
+   "attacks": "ihm.gp.sofa_falling",
+   "when": [
+    [
+     "lactate_max_24h",
+     ">=",
+     4,
+     "ssc_lactate_hypoperfusion"
+    ]
+   ],
+   "premise": "Lactate is 4 mmol/L or more despite the falling SOFA, so the improvement is not accepted as recovery.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates; lactate >=4: in-hospital mortality in infection (Mikkelsen 2009)",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    },
+    {
+     "system": "risk_table",
+     "id": "lactate bands",
+     "citation": "Mikkelsen ME et al. Crit Care Med 2009;37:1670-1677"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.elective_but_organ_failure",
+   "role": "G-",
+   "attacks": "ihm.gp.elective_admission",
+   "when": [
+    [
+     "sofa_total_24h",
+     ">",
+     6,
+     "ferreira_sofa_le6"
+    ]
+   ],
+   "premise": "Total SOFA is above 6, so organ failure outweighs the favorable admission type.",
+   "horizon": "SAPS II: hospital mortality, worst values of the first 24 h of ICU stay (development 12,997 patients, 137 ICUs); SOFA band: ICU mortality",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    },
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.young_but_severe",
+   "role": "G-",
+   "attacks": "ihm.gp.young_no_comorbidity",
+   "when": [
+    [
+     "sofa_total_24h",
+     ">",
+     11,
+     "ferreira_sofa_gt11"
+    ]
+   ],
+   "premise": "Total SOFA above 11 outweighs the favorable age and comorbidity profile.",
+   "horizon": "SOFA (Ferreira 2001): ICU mortality, not hospital mortality; hospital mortality is at least as high, so a high score transfers and a low score understates",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SOFA serial evaluation",
+     "citation": "Ferreira FL, Bota DP, Bross A, Melot C, Vincent JL. JAMA 2001;286:1754-1758"
+    }
+   ]
+  },
+  {
+   "id": "ihm.gm.normal_values_on_pressor",
+   "role": "G-",
+   "attacks": "ihm.gp.zero_point_physiology",
+   "when": [
+    [
+     "vasopressor_running_at_cutoff",
+     "==",
+     1
+    ]
+   ],
+   "premise": "A vasopressor is running, so a normal blood pressure and urine output are produced by treatment and are not zero-risk findings.",
+   "horizon": "SAPS II scores measured values and does not model treatment; Sepsis-3 shock = vasopressor needed to keep MAP >=65",
+   "sources": [
+    {
+     "system": "risk_table",
+     "id": "SAPS II",
+     "citation": "Le Gall JR, Lemeshow S, Saulnier F. JAMA 1993;270:2957-2963 (SAPS II)"
+    },
+    {
+     "system": "guideline",
+     "id": "Sepsis-3",
+     "citation": "Singer M et al. JAMA 2016;315:801-810"
+    }
+   ]
+  }
+ ]
+}

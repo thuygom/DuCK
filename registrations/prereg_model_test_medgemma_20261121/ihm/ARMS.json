@@ -1,0 +1,23 @@
+{
+ "task": "ihm",
+ "split": "test",
+ "model": "medgemma",
+ "arms": {
+  "S": "S_think_ihm_test@medgemma",
+  "S27": "S_think_ihm_test"
+ },
+ "primary": [
+  "S",
+  "N"
+ ],
+ "secondary": [
+  [
+   "S",
+   "S27"
+  ],
+  [
+   "S27",
+   "N"
+  ]
+ ]
+}

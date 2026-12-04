@@ -1,0 +1,21 @@
+{"_note": "Formalisation (2026-11-17) of the prespecified deadlock conditions evaluated on Test up to 11-16: each condition's two readings, copied from its own text (scc_pass.CYCLE_TXT, scc_native3.LTXT, deadlock_census pairs), become two G+ clauses of opposite direction that hold exactly where the original predicate holds. Mutual rebuttal makes every such point a 2-node strongly connected component. Directions are the authors' reading of each text; L4 reading b is the as-run text's own (readiness) wording and is kept only to formalise that condition.",
+ "decomp": {
+  "C1_consciousness": [["positive", "the low consciousness is brain failure that sedation does not explain"], ["negative", "the low consciousness is the drug effect of the sedation given for ventilation"]],
+  "C2_perfusion": [["positive", "the high lactate with vasopressors and low MAP is ongoing shock"], ["negative", "the lactate is raised by epinephrine or liver dysfunction while perfusion is being restored"]],
+  "C3_kidney": [["positive", "the high creatinine is acute kidney failure"], ["negative", "the high creatinine is the patient's usual chronic kidney function"]],
+  "C4_native_opinion": [["positive", "the native model's alarm reflects the patient's illness"], ["negative", "the native model's alarm reflects sedation and ventilation changing the GCS, FiO2 and SpO2 it read"]],
+  "C5_trajectory": [["positive", "the high SOFA score is the present illness"], ["negative", "the high SOFA score is the past, with support being weaned or the score falling"]]},
+ "los": {
+  "L2_recovering": [["shorter", "the still-high score is yesterday's illness and it is falling"], ["longer", "the score is falling only because of support and the illness persists"]],
+  "L3_dying_or_long": [["shorter", "the stay ends early by death"], ["longer", "prolonged organ support keeps the patient in the ICU"]],
+  "L4_trach_stable": [["longer", "the tracheostomy means a long weaning course"], ["shorter", "the stable patient with a tracheostomy is ready for a step-down unit"]],
+  "L5_renal_alone": [["shorter", "isolated kidney failure can be managed with intermittent dialysis outside the ICU"], ["longer", "continuous renal replacement with other failing organs keeps the patient in the ICU"]],
+  "L6_niv": [["shorter", "non-invasive ventilation is working and the patient steps down soon"], ["longer", "non-invasive ventilation is failing and intubation with a long stay follows"]]},
+ "ihm": {
+  "D01_troponin_kidney": [["positive", "the troponin rise is myocardial injury"], ["negative", "the troponin rise reflects reduced renal clearance"]],
+  "D08_hypoxemia_chronic": [["positive", "the low SpO2 is new respiratory failure"], ["negative", "the low SpO2 is the baseline of chronic lung disease"]],
+  "D11_inr_liver": [["positive", "the high INR is an acute coagulopathy"], ["negative", "the high INR is the synthetic baseline of chronic liver disease"]],
+  "D13_sodium_hf": [["positive", "the hyponatremia is dilutional, from decompensated heart failure"], ["negative", "the hyponatremia has another cause and the heart failure is stable"]],
+  "D14_shock_hf": [["positive", "the hypotension on vasopressors is cardiogenic, driven by the heart failure"], ["negative", "the hypotension is distributive and the heart failure is a bystander"]],
+  "D19_cancer_organfail": [["positive", "the organ failure is driven by cancer progression"], ["negative", "the organ failure is a reversible infection and the cancer is a bystander"]],
+  "D21_creat_hf": [["positive", "the creatinine rise is cardiorenal deterioration of the heart failure"], ["negative", "the creatinine rise is another acute kidney injury and the heart failure is a bystander"]]}}
