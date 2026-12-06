@@ -33,7 +33,9 @@ def system(task):
                    "then give your estimate for the patient as a whole. Keep the native estimate if the cycle's evidence does not change the picture.\n") + ((N2_TXT if task == 'los' else B2_TXT) if VERSION in ('n2', 'n3') else out_txt(task))
 def main(task, split):
     if split == 'test':
-        m = os.path.join(os.environ.get('EVIDAR_FINALIZE', ''), 'MANIFEST.json'); assert os.path.exists(m) and json.load(open(m)).get('status') == 'FROZEN_DESIGN', 'test inputs only under a frozen design'
+        design_dir = os.environ.get('DUCK_FINALIZE') or os.environ.get('EVIDAR_FINALIZE', '')
+        m = os.path.join(design_dir, 'MANIFEST.json')
+        assert os.path.exists(m) and json.load(open(m)).get('status') == 'FROZEN_DESIGN', 'test inputs only under a frozen design'
     F = J.load(split, task); C = SL.cycles(F).drop(columns=['L1_weaning']); rows = np.where(C.any(axis=1).to_numpy())[0]; LIM = int(os.environ.get('LIMIT', '0'))
     if LIM: import hashlib; rows = np.array(sorted(rows, key=lambda r: hashlib.sha256(('scc-dev|' + F.case_key.iloc[r]).encode()).hexdigest())[:LIM])
     S = system(task)

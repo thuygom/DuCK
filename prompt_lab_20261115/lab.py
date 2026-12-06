@@ -98,7 +98,7 @@ def call(v, user, key):
         for _ in range(4):
             try:
                 t0 = time.time()
-                hdr = {'Content-Type': 'application/json', 'User-Agent': 'evidar-research-client/1.0', 'Authorization': 'Bearer ' + open(cfg['token_file']).read().strip()}
+                hdr = {'Content-Type': 'application/json', 'User-Agent': 'duck-research-client/1.0', 'Authorization': 'Bearer ' + open(cfg['token_file']).read().strip()}
                 with urlopen(Request(url, data=body, headers=hdr), timeout=300) as r:
                     js = json.load(r); out = json.loads(js['choices'][0]['message']['content'])
                     out['_sec'] = round(time.time() - t0, 2); out['_usage'] = js.get('usage'); return out

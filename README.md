@@ -81,11 +81,11 @@ For Pheno, prepare `points.parquet` and `bundles/<key>.json` under `prompt_lab_2
 python3 prompt_lab_20261115/lab.py run pheno train AB r_route_long_nohist --limit 1
 ```
 
-The structured-task runner uses `EVIDAR_FINALIZE` to locate the frozen design for a Test run. The Korean protocols and their [original release files](registrations/README.md) are available together. [Model settings](docs/SYSTEM_AS_RUN.md#s6-models-and-run-settings) · [Registered designs](registrations/)
+For a structured-task Test run, set `DUCK_FINALIZE` to the directory containing the frozen design manifest. Existing scripts that set `EVIDAR_FINALIZE` continue to work. The Korean protocols and their [original release files](registrations/README.md) are available together. [Model settings](docs/SYSTEM_AS_RUN.md#s6-models-and-run-settings) · [Registered designs](registrations/)
 
 ## Differences from the registered files
 
-The registration manifests pin the files used in the experiments. The release adapted machine-specific paths, removed an unused prompt-screening backend from the Pheno runner, removed working notes from docstrings, and replaced drafting-tool names with generic labels in clause metadata and one registration. These edits account for differences from the pinned hashes. The prompts, predicates, clause conditions and premises, and scoring match the study runs.
+The registration manifests pin the files used in the experiments. The release uses DuCK names for runtime configuration and HTTP requests. The [initial public code snapshot](https://github.com/thuygom/DuCK/tree/cedb4d178c446024ea6107e4787562f8497a1473) preserves the previous runner files. The release adapted machine-specific paths, removed an unused prompt-screening backend from the Pheno runner, removed working notes from docstrings, and replaced drafting-tool names with generic labels in clause metadata and one registration. These edits account for differences from the pinned hashes. The prompts, predicates, clause conditions and premises, and scoring match the study runs.
 
 ## Citation and license
 

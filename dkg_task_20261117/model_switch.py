@@ -15,7 +15,7 @@ THINK_KW = {'baichuan': lambda think: {'thinking_mode': 'on' if think else 'off'
 
 def _get(path):
     base = CFG['base_url'].rstrip('/'); base = base[:-3] if base.endswith('/v1') else base
-    with urlopen(Request(base + path, headers={'User-Agent': 'evidar-research-client/1.0', 'Authorization': 'Bearer ' + open(CFG['token_file']).read().strip()}), timeout=60) as r: return json.load(r)
+    with urlopen(Request(base + path, headers={'User-Agent': 'duck-research-client/1.0', 'Authorization': 'Bearer ' + open(CFG['token_file']).read().strip()}), timeout=60) as r: return json.load(r)
 
 def served():
     out = {}
@@ -42,7 +42,7 @@ def call(system, user, schema, max_tokens=12000, name='judgment', model='flashne
     for _ in range(3):
         try:
             t0 = time.time(); content, think_n, fin, served_model = [], 0, None, None
-            with urlopen(Request(url, data=body, headers={'Content-Type': 'application/json', 'Accept': 'text/event-stream', 'User-Agent': 'evidar-research-client/1.0',
+            with urlopen(Request(url, data=body, headers={'Content-Type': 'application/json', 'Accept': 'text/event-stream', 'User-Agent': 'duck-research-client/1.0',
                                                           'Authorization': 'Bearer ' + open(CFG['token_file']).read().strip()}), timeout=3600) as r:
                 for raw in r:
                     line = raw.decode('utf-8', 'replace').strip()

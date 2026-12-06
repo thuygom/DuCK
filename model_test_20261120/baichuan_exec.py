@@ -45,7 +45,7 @@ def _baichuan_call(system, user, schema, max_tokens=12000, name='judgment', mode
                     headers={
                         'Content-Type': 'application/json',
                         'Accept': 'text/event-stream',
-                        'User-Agent': 'evidar-research-client/1.0',
+                        'User-Agent': 'duck-research-client/1.0',
                         'Authorization': 'Bearer ' + open(MS.CFG['token_file']).read().strip(),
                     },
                 ),

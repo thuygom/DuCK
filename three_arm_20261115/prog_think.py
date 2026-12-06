@@ -7,7 +7,7 @@
      labs/history/treatments, no organ-system structure, no severity-knowledge text.
   F (Evidence-Need control, Decomp): G plus the evidence items of ALL five cycles for every point (fixed handover, not targeted by which cycle closed).
 Thinking ON for all arms (think_call.py, max 12,000 tokens). Splits train | valid only. LIMIT = hash-ordered subset ('scc-dev|' order, as the earlier runs).
-Usage: ARM=S|G|K|F prog_think.py TASK SPLIT   (split test only under a FROZEN_DESIGN manifest given by EVIDAR_FINALIZE)"""
+Usage: ARM=S|G|K|F prog_think.py TASK SPLIT   (split test only under a FROZEN_DESIGN manifest given by DUCK_FINALIZE)"""
 import hashlib, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -60,7 +60,9 @@ def spec(task):
     return base + A.GEN + A.B2_TXT, A.B2, ''
 def main(task, split):
     if split == 'test':
-        m = os.path.join(os.environ.get('EVIDAR_FINALIZE', ''), 'MANIFEST.json'); assert os.path.exists(m) and json.load(open(m)).get('status') == 'FROZEN_DESIGN', 'test inputs only under a frozen design'
+        design_dir = os.environ.get('DUCK_FINALIZE') or os.environ.get('EVIDAR_FINALIZE', '')
+        m = os.path.join(design_dir, 'MANIFEST.json')
+        assert os.path.exists(m) and json.load(open(m)).get('status') == 'FROZEN_DESIGN', 'test inputs only under a frozen design'
     else: assert split in ('train', 'valid')
     F = J.load(split, task); C, W = A.points(task, F); rows = np.where(C.any(axis=1).to_numpy())[0]; LIM = int(os.environ.get('LIMIT', '0'))
     if LIM: rows = np.array(sorted(rows, key=lambda r: hashlib.sha256(('scc-dev|' + F.case_key.iloc[r]).encode()).hexdigest())[:LIM])

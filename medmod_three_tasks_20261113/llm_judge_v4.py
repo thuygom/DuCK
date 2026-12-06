@@ -107,7 +107,7 @@ def call(system, user, task):
     for _ in range(4):
         try:
             t0 = time.time()
-            with urlopen(Request(url, data=body, headers={'Content-Type': 'application/json', 'User-Agent': 'evidar-research-client/1.0', 'Authorization': 'Bearer ' + open(CFG['token_file']).read().strip()}), timeout=300) as r:
+            with urlopen(Request(url, data=body, headers={'Content-Type': 'application/json', 'User-Agent': 'duck-research-client/1.0', 'Authorization': 'Bearer ' + open(CFG['token_file']).read().strip()}), timeout=300) as r:
                 js = json.load(r); out = json.loads(js['choices'][0]['message']['content']); out['_sec'] = round(time.time() - t0, 2); out['_usage'] = js.get('usage'); return out
         except Exception as e: err = repr(e)[:200]; time.sleep(4)
     return {'error': err}

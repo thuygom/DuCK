@@ -13,7 +13,7 @@ def call(system, user, schema, max_tokens=12000, name='judgment'):
     for _ in range(4):
         try:
             t0 = time.time()
-            with urlopen(Request(url, data=body, headers={'Content-Type': 'application/json', 'User-Agent': 'evidar-research-client/1.0', 'Authorization': 'Bearer ' + open(CFG['token_file']).read().strip()}), timeout=1800) as r:
+            with urlopen(Request(url, data=body, headers={'Content-Type': 'application/json', 'User-Agent': 'duck-research-client/1.0', 'Authorization': 'Bearer ' + open(CFG['token_file']).read().strip()}), timeout=1800) as r:
                 js = json.load(r); msg = js['choices'][0]['message']; c = msg.get('content') or ''
                 if '</think>' in c: c = c.split('</think>')[-1]
                 out = json.loads(c.strip()); out['_sec'] = round(time.time() - t0, 2); out['_usage'] = js.get('usage'); out['_think_chars'] = len(msg.get('reasoning_content') or msg.get('reasoning') or ''); out['_finish'] = js['choices'][0].get('finish_reason'); return out

@@ -17,8 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); FD = os.path.join(HERE, '_pri
 TASKDIR = {'ihm': 'in-hospital-mortality', 'decomp': 'decompensation', 'los': 'length-of-stay'}; rng = np.random.default_rng(20261114); TLOS = 0.08920384112744302
 def _guard(split):
     if split == 'test':   # Test targets open only through a frozen preregistration's finalize step
-        P = os.environ.get('EVIDAR_FINALIZE', ''); m = os.path.join(P, 'MANIFEST.json')
-        if not P or not os.path.exists(m) or json.load(open(m)).get('status') != 'FROZEN': raise SystemExit('Test targets are sealed: run via the frozen preregistration finalize.sh')
+        design_dir = os.environ.get('DUCK_FINALIZE') or os.environ.get('EVIDAR_FINALIZE', '')
+        m = os.path.join(design_dir, 'MANIFEST.json')
+        if not design_dir or not os.path.exists(m) or json.load(open(m)).get('status') != 'FROZEN': raise SystemExit('Test targets are sealed: run via the frozen preregistration finalize.sh')
 def load(split, task):
     _guard(split); F = pd.read_parquet(os.path.join(FD, f'{split}_{task}.parquet')); t = pd.read_parquet(D + f'{split}/{TASKDIR[task]}/targets.parquet', columns=['case_key', 'y_true']); t['case_key'] = t.case_key.astype(str)
     y = np.array([int(np.asarray(v).ravel()[0]) for v in t.set_index('case_key').y_true.reindex(F.case_key)]); return F, y
