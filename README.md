@@ -89,6 +89,6 @@ The registration manifests pin the files used in the experiments. The release us
 
 ## Citation and license
 
-J. Kim and M.-H. Song, “DuCK: Conflict-Aware Selective Review of Clinical Predictions Using Dual Clinical Knowledge Graphs,” in preparation for submission to *IEEE Access*, 2026.
+J. Kim and M.-H. Song, “DuCK: Conflict-Aware Selective Review of Clinical Predictions Using Dual Clinical Knowledge Graphs,” 2026.
 
 The code is available under the MIT License. The data remain under the PhysioNet Credentialed Health Data License. [Code license](LICENSE) · [Data access and terms](https://physionet.org/content/mimiciv/3.1/)
