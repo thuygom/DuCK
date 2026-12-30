@@ -9,7 +9,8 @@ What is extracted is what the harness's evidence specification names (clinical_s
 Not extracted (excluded classes): code status, care plans and orders, nursing readiness items (activity, diet, Braden)."""
 import os
 import duckdb, pandas as pd
-H, I = '/mnt/WD_RED/data/MIMIC/mimic-iv/3.1/hosp/', '/mnt/WD_RED/data/MIMIC/mimic-iv/3.1/icu/'
+MIMIC = os.environ.get('MIMIC_IV_ROOT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mimic-iv', '3.1'))
+H, I = os.path.join(MIMIC, 'hosp') + '/', os.path.join(MIMIC, 'icu') + '/'
 D = os.environ.get('DUCK_DATA', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')) + '/'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_private', os.environ.get('STATE_NAME', 'state')); os.makedirs(OUT, mode=0o700, exist_ok=True); os.umask(0o077)
 pop = pd.concat([pd.read_parquet(f'{D}{s}/{t}/' + os.environ.get('STATE_SOURCE', 'cases.parquet'), columns=['subject_id', 'stay_id']) for s in ('train', 'valid', 'test') for t in os.environ.get('STATE_TASKS', 'in-hospital-mortality,decompensation,length-of-stay').split(',')])

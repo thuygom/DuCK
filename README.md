@@ -54,15 +54,15 @@ The two clause IDs appear in one component. Their readings are listed in the [de
 To rebuild the execution guide from the released files, run these commands in a Python 3.10+ environment.
 
 ```bash
-python3 -m pip install numpy pandas pyarrow scikit-learn
+python3 -m pip install numpy pandas pyarrow scikit-learn scipy duckdb
 python3 docs/make_docs.py
 ```
 
 ## Run a review with credentialed inputs
 
-The public release contains the code, clinical clauses, prompts and registrations. For inference, supply the prepared benchmark tables with the native probabilities and Trigger flags, the task-specific clinical inputs, and a chat-completions endpoint that supports the runner’s model ID and strict JSON-schema responses. Patient records, derived features, model outputs, outcomes, the native predictor and the Trigger selectors are held outside this release. MIMIC-IV requires credentialed access through PhysioNet. [MIMIC-IV v3.1](https://physionet.org/content/mimiciv/3.1/)
+The public release contains the Stage 2--4 DuCK code, executable clinical clauses, prompts, scoring scripts, model wrappers (all five review models including MedGemma 2), and study registrations. For inference, supply the prepared benchmark tables with the native probabilities and Trigger flags, the task-specific clinical inputs, and a chat-completions endpoint that supports the runner’s model ID and strict JSON-schema responses. Patient records, derived features, model outputs, outcomes, and model weights trained on credentialed MIMIC-IV data (the frozen native predictors and Trigger selectors) are held outside this release to comply with the PhysioNet Credentialed Health Data Use Agreement. MIMIC-IV v3.1, MIMIC-CXR v2.1.0, and MIMIC-CXR-JPG v2.1.0 require credentialed access through PhysioNet. [MIMIC-IV v3.1](https://doi.org/10.13026/kpb9-mt58) · [MIMIC-CXR v2.1.0](https://doi.org/10.13026/4jqj-jw95) · [MIMIC-CXR-JPG v2.1.0](https://doi.org/10.13026/jsn5-t979)
 
-From the repository root, copy the example configuration. Set `base_url` to your endpoint and `token_file` to the path of your local token file. You can also point `DUCK_LLM_CONFIG` to a configuration elsewhere.
+From the repository root, copy the example configuration. Set `base_url` to your endpoint and `token_file` to the path of your local token file. You can also point `DUCK_LLM_CONFIG` to a configuration elsewhere, and set `MIMIC_IV_ROOT` when running `medmod_three_tasks_20261113/extract_state.py`.
 
 ```bash
 cp llm_config.example.json llm_config.json
@@ -91,4 +91,4 @@ The registration manifests pin the files used in the experiments. The release us
 
 J. Kim and M.-H. Song, “DuCK: Conflict-Aware Selective Review of Clinical Predictions Using Dual Clinical Knowledge Graphs,” 2026.
 
-The code is available under the MIT License. The data remain under the PhysioNet Credentialed Health Data License. [Code license](LICENSE) · [Data access and terms](https://physionet.org/content/mimiciv/3.1/)
+The code in this repository is available under the MIT License. Third-party open-source packages, external models (including open-weight models under their respective terms), and credentialed datasets are documented separately. [Code license](LICENSE) · [Third-party licenses](THIRD_PARTY_LICENSES.md) · [MIMIC-IV v3.1](https://doi.org/10.13026/kpb9-mt58) · [MIMIC-CXR v2.1.0](https://doi.org/10.13026/4jqj-jw95) · [MIMIC-CXR-JPG v2.1.0](https://doi.org/10.13026/jsn5-t979)

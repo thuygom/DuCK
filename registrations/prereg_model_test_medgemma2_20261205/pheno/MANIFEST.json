@@ -1,0 +1,31 @@
+{
+ "status": "FROZEN",
+ "design_frozen_at": "2026-12-05T20:58:07",
+ "files": {
+  "prereg_model_test_medgemma2_20261205/pheno/PREREG.md": "04c06e6f6399843817f71a3d86caf3977883a17256fff8593dcddb1451769f27",
+  "prereg_model_test_medgemma2_20261205/pheno/ARMS.json": "0e897e5e02990354bb880dad7fb2c56a9ecbcda3e6813d022c998fd6d3167a1b",
+  "prereg_model_test_medgemma2_20261205/pheno/FILES.json": "9c61480a00b1ff80858c6fdec20d2cd0dcfbc9eaa2020e2393f8730e3128740b",
+  "prereg_model_test_medgemma2_20261205/pheno/finalize.sh": "55c29c582cdbc710057e0e789c7ac2d5c25d4d3c8e59cc6234597f0bb73e95bc",
+  "prompt_lab_20261115/lab.py": "22a3da2666a46e6ec22d83e6828300fd953b72999ad2ca2e27a6e6ac6dfc69e4",
+  "prompt_lab_20261115/tasks/pheno.py": "76a50b196f971f70c620ac095461486143ae3a80a70aba9b564cf62de4198bc4",
+  "prompt_lab_20261115/variants/pheno/r_route_long_nohist.py": "8bc63e67abc90682c83125c358d0733f14bbdda0af5369b13b6cd6cfeb72a7a3",
+  "three_arm_20261115/prereg_tool.py": "0f8e5d97251c6de818fd04db67867b1cf92d244a8bf90beac30bf4682414e263",
+  "prompt_lab_20261115/_private/pheno/test/points.parquet": "e0cbef54596ee951fd60769ecc95851ae3afa3b53ec447bf75a528ccba93f6ae",
+  "dkg_task_20261117/model_switch.py": "46a9f267035ef82af92573db74c04c6cea8c8be6c9a6e979ade768adcdd5d5e7",
+  "model_test_20261120/medgemma2_exec.py": "8a5c89345721074416c8537016f4b34d0167de6e37287e0f5fa52e8a9eabbab8",
+  "key/local_llm_medgemma2.json": "1e17a716676a705432ed1acd6bbdf48a7b193e2913cf3a00eedf6f57ced18fa4",
+  "prereg_model_test_medgemma2_20261205/SERVER_medgemma2-llamacpp.sh": "3d553084c3ffc212b276d0c41a944a42711de405d4b79f90cc4c53281fcc5859",
+  "prereg_model_test_medgemma2_20261205/run_arms.sh": "bd24cc3143a7547f133eca84b8d2248c93c6969d3e5c1706f44eb54a02a71c05",
+  "dkg_task_20261117/lab_model.py": "507d455b14fbc540f60419516009f7117577b07b0fe1bb78038a8e0949eba54a",
+  "model_test_20261120/score_pheno_model_test.py": "7812b0f6b42c5a6a6c6f93e5dc390952b9708e7d7ed01c91da5ee60a2d74437f"
+ },
+ "outputs_frozen_at": "2026-12-05T21:00:22",
+ "folders": {
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67@medgemma2/test": "64f3fc0dfe7da5c3b6e2434d35316bfdbd4897c27d207f6153519b734a897d73",
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test": "cd5a5e1cdd293beb5339f6f54f8786f0a125d6145c15bf2a2f0db449f83cb1d4"
+ },
+ "outputs": {
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67@medgemma2/test": 167,
+  "prompt_lab_20261115/_private/out/pheno/r_route_long_nohist@8bc63e67/test": 167
+ }
+}

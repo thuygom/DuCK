@@ -59,7 +59,7 @@ def cycles(F):
     return pd.DataFrame(out, index=F.index)
 ```
 
-IHM (seven pairs of an abnormal value and a chronic disease of the same organ; excerpt with the shared definitions and the seven pairs):
+IHM (seven pairs of an abnormal value and a related chronic disease; excerpt with the shared definitions and the seven pairs):
 
 ```python
 def catalog(F):
@@ -560,9 +560,10 @@ Labels that carry forward from earlier admissions: Cardiac dysrhythmias, Chronic
 | Model | Served as | Weights | Thinking output | Output limit, tokens (Decomp, LoS, IHM / Pheno) |
 |---|---|---|---|---|
 | Qwen3.8-27B (27B) | qwen3.8-27b-atdev | 4-bit quantized | on for Decomp, LoS, IHM; off for Pheno | 12,000 / 700 |
-| Qwen3.8-Flash-Next 180B-A6B (180B; mixture of experts, 177B parameters in total, 6B active per token) | treet-qwen3.8-flash-next | 4-bit quantized | as 27B | 24,000 / 2,700 |
+| Qwen3.8-Flash-Next 180B-A6B (180B; mixture of experts, 125B parameters + 51B n-gram embedding + 4B MTP = 180B in total, 6B active per token) | treet-qwen3.8-flash-next | 4-bit quantized | as 27B | 24,000 / 2,700 |
 | Baichuan-M2-32B | baichuan-m2-32b | BF16 | as 27B | 24,000 / 2,700 |
 | MedGemma 27B | medgemma-27b-text-it | BF16 | none (the model has no thinking mode) | 12,000 / 2,700 |
+| MedGemma 2 (26B-A4B MoE) | medgemma-2-26b-a4b-it-q8_0 | 8-bit quantized (Q8_0 GGUF) | as 27B | 24,000 / 2,700 |
 
 All models ran on a self-hosted server through a chat-completions endpoint, at temperature 0, with a strict JSON schema on the answer. Prompts and schemas are identical across models. The trace-rate reading call uses the same model with thinking output off.
 
@@ -585,6 +586,10 @@ Each registration folder holds the registration text, the arms, the list of pinn
 | prereg_model_test_flashnext_20261120/ihm | FROZEN | 2026-11-20T12:54:29 | 2026-11-20T13:30:26 | 2026-11-20 18:02:15 |
 | prereg_model_test_flashnext_20261120/los | FROZEN | 2026-11-20T12:54:29 | 2026-11-20T15:17:10 | 2026-11-20 18:02:18 |
 | prereg_model_test_flashnext_20261120/pheno | FROZEN | 2026-11-20T12:54:29 | 2026-11-20T13:16:44 | 2026-11-20 18:02:15 |
+| prereg_model_test_medgemma2_20261205/decomp | FROZEN | 2026-12-05T20:58:07 | 2026-12-06T02:10:12 | 2026-12-06 08:35:42 |
+| prereg_model_test_medgemma2_20261205/ihm | FROZEN | 2026-12-05T20:58:07 | 2026-12-05T21:18:27 | 2026-12-06 08:35:36 |
+| prereg_model_test_medgemma2_20261205/los | FROZEN | 2026-12-05T20:58:07 | 2026-12-06T00:15:50 | 2026-12-06 08:35:39 |
+| prereg_model_test_medgemma2_20261205/pheno | FROZEN | 2026-12-05T20:58:07 | 2026-12-05T21:00:22 | 2026-12-06 08:35:36 |
 | prereg_model_test_medgemma_20261121/decomp | FROZEN | 2026-11-21T12:12:37 | 2026-11-21T12:40:11 | 2026-11-21 13:19:51 |
 | prereg_model_test_medgemma_20261121/ihm | FROZEN | 2026-11-21T12:12:37 | 2026-11-21T12:22:27 | 2026-11-21 13:19:45 |
 | prereg_model_test_medgemma_20261121/los | FROZEN | 2026-11-21T12:12:37 | 2026-11-21T12:29:43 | 2026-11-21 13:19:48 |
